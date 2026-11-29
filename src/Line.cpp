@@ -51,7 +51,7 @@ std::unique_ptr<Line> Line::fromJson(const nlohmann::json &json) {
 
 }
 void Line::validateSize(double newWidth, double newHeight) const{
-    if(newWidth < 0 || newHeight < 0) {
+    if(newWidth < 0 && newHeight < 0) {
         throw std::invalid_argument("Width and height must be non-negative for a line.");
     }
 }

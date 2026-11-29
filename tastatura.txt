@@ -130,6 +130,17 @@ clear Lipsa
 clear
 remove Temp
 
+select 100 340
+select 220 400
+info
+resize 280 0
+select 220 320
+resize 0 0
+scale 2
+undo
+select 220 320
+info
+
 title Ciorna
 title DesenFinal
 undo

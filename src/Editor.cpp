@@ -488,6 +488,7 @@ void Editor::stats(std::ostream& os) const {
     int totalShapes = 0;
     int totalRectangles = 0;
     int totalEllipses = 0;
+    int totalLines = 0;
     int shownLayers = 0;
     int hiddenLayers = 0;
     double totalArea = 0.0;
@@ -504,6 +505,8 @@ void Editor::stats(std::ostream& os) const {
                 ++totalRectangles;
             } else if(shapePtr->getShapeType() == "Ellipse") {
                 ++totalEllipses;
+            }else if(shapePtr->getShapeType() == "Line") {
+                ++totalLines;
             }
         }
     }
@@ -515,6 +518,7 @@ void Editor::stats(std::ostream& os) const {
     os << "Total area of all shapes: " << totalArea << '\n';
     os << "Total rectangles: " << totalRectangles << '\n';
     os << "Total ellipses: " << totalEllipses << '\n';
+    os << "Total lines: " << totalLines << '\n';
 }
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";

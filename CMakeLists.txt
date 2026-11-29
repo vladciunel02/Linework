@@ -91,6 +91,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/ShapeFactory.cpp
         src/internal/JsonHelper.cpp
         src/Line.cpp
+        src/internal/ColorHelper.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
