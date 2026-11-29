@@ -37,10 +37,6 @@ void Shape::resize(double newWidth, double newHeight) {
     width = newWidth;
     height = newHeight;
 }
-void Shape::setFillColor(const Color& color){
-    Style newStyle(color, style.getStrokeColor(), style.getStrokeWidth());
-    style = newStyle;
-}
 void Shape::setStrokeColor(const Color& color){
     Style newStyle(style.getFillColor(), color, style.getStrokeWidth());
     style = newStyle;
