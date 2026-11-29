@@ -6,6 +6,7 @@
 #include "Style.h"
 #include <cassert>
 #include <stdexcept>
+#include "Exceptions.h"
 
 void testStyleConstructor() {
     Color fillColor("#FF0000");
@@ -28,7 +29,7 @@ void testStyleBadColor() {
         double strokeWidth = 2.5;
 
         Style style(fillColor, strokeColor, strokeWidth);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "Style constructor must throw for invalid color format");
@@ -42,7 +43,7 @@ void testStyleBadStrokeWidth() {
         double strokeWidth = -2.5; // Invalid stroke width (negative)
 
         Style style(fillColor, strokeColor, strokeWidth);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "Style constructor must throw for invalid stroke width");

@@ -3,6 +3,7 @@
 #include <memory>
 #include <sstream>
 #include <stdexcept>
+#include "Exceptions.h"
 
 #include "layer_test.h"
 #include "Layer.h"
@@ -54,7 +55,7 @@ void testLayerReorder() {
     bool threw = false;
     try {
         layer.bringToFront(foreign);
-    } catch (const std::invalid_argument&) {
+    } catch (const NotFoundException&) {
         threw = true;
     }
     assert(threw && "bringToFront rejects a shape from another layer");
@@ -106,7 +107,7 @@ void testLayerNames() {
     bool threw = false;
     try {
         layer.rename("   ");
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "rename rejects a blank name");
@@ -116,7 +117,7 @@ void testLayerNames() {
     try {
         const Layer bad{""};
         (void) bad;
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "the constructor rejects an empty name");

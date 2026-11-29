@@ -5,6 +5,7 @@
 #include <cassert>
 #include <sstream>
 #include <stdexcept>
+#include "Exceptions.h"
 #include <string>
 
 #include "editor_test.h"
@@ -53,7 +54,7 @@ void testEditorNoSelection() {
     bool threw = false;
     try {
         editor.executeAction("move 10 10", out);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidOperationException&) {
         threw = true;
     }
     assert(threw && "move without a selected shape is rejected");
@@ -89,7 +90,7 @@ void testEditorDelete() {
     bool threw = false;
     try {
         editor.executeAction("delete", out);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidOperationException&) {
         threw = true;
     }
     assert(threw && "delete without a selected shape is rejected");
@@ -116,7 +117,7 @@ void testEditorResize() {
     bool threw = false;
     try {
         editor.executeAction("resize 0 50", out);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "resize rejects a zero width");

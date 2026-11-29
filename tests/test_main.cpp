@@ -47,6 +47,7 @@ int main()
     testShapeMove();
     testShapePrint();
     testShapeInvalidDimensions();
+    testLine();
 
 
     // testing the layer methods in mainTest

@@ -4,6 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
+#include "Exceptions.h"
 #include <string>
 
 #include "drawing_test.h"
@@ -64,9 +65,10 @@ void testDrawingLayers() {
     assert(found.getName() == "A" && "getLayer finds a layer by name");
 
     bool threw = false;
+    // categoria inca nedecisa: addLayer arunca InvalidOperationException, renameLayer InvalidValueException
     try {
         drawing.addLayer(Layer{"A"});
-    } catch (const std::invalid_argument&) {
+    } catch (const LineworkException&) {
         threw = true;
     }
     assert(threw && "two layers cannot have the same name");
@@ -76,7 +78,7 @@ void testDrawingLayers() {
     try {
         const Layer& removed = drawing.getLayer("A");
         (void) removed;
-    } catch (const std::invalid_argument&) {
+    } catch (const NotFoundException&) {
         threw = true;
     }
     assert(threw && "a removed layer cannot be found anymore");
@@ -84,7 +86,7 @@ void testDrawingLayers() {
     threw = false;
     try {
         drawing.removeLayer("X");
-    } catch (const std::invalid_argument&) {
+    } catch (const NotFoundException&) {
         threw = true;
     }
     assert(threw && "removing a missing layer is rejected");
@@ -95,7 +97,7 @@ void testDrawingInvalid() {
     try {
         const Drawing bad{"   ", Canvas{100, 100}};
         (void) bad;
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "a drawing needs a non-blank name");
@@ -104,7 +106,7 @@ void testDrawingInvalid() {
     try {
         const Drawing missing = Drawing::loadFromFile("assets/nu_exista.json");
         (void) missing;
-    } catch (const std::runtime_error&) {
+    } catch (const FileException&) {
         threw = true;
     }
     assert(threw && "a missing file is reported with runtime_error");
@@ -117,10 +119,11 @@ void testDrawingInvalid() {
                    "layers": [{"name": "A", "shapes": [{"type": "Triangle"}]}]})";
     }
     threw = false;
+    // categoria inca nedecisa: ShapeFactory arunca InvalidValueException, makeShape InvalidOperationException
     try {
         const Drawing unknown = Drawing::loadFromFile(unknownTypeFile);
         (void) unknown;
-    } catch (const std::invalid_argument&) {
+    } catch (const LineworkException&) {
         threw = true;
     }
     std::remove(unknownTypeFile.c_str());
@@ -144,7 +147,7 @@ void testDrawingResizeCanvas() {
     bool threw = false;
     try {
         drawing.resizeCanvas(0, 100);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "the canvas needs positive dimensions");
@@ -152,7 +155,7 @@ void testDrawingResizeCanvas() {
     threw = false;
     try {
         drawing.resizeCanvas(Canvas::maxWidth + 1, 100);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "the canvas cannot be larger than the maximum size");

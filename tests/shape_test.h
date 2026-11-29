@@ -10,6 +10,7 @@ void testEllipseContainsPoint();
 void testShapeMove();
 void testShapePrint();
 void testShapeInvalidDimensions();
+void testLine();
 
 
 

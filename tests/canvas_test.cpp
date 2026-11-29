@@ -6,6 +6,7 @@
 #include "Canvas.h"
 #include <cassert>
 #include <stdexcept>
+#include "Exceptions.h"
 
 void testCanvasConstructor() {
     const Canvas canvas(800, 600);
@@ -15,7 +16,7 @@ void testCanvasConstructor() {
     try {
         const Canvas zero(0, 600);
         (void) zero;
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "a canvas with zero width is rejected");
@@ -24,7 +25,7 @@ void testCanvasConstructor() {
     try {
         const Canvas tooBig(Canvas::maxWidth + 1, 600);
         (void) tooBig;
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "a canvas larger than the maximum is rejected");
@@ -38,7 +39,7 @@ void testCanvasResize() {
     bool threw = false;
     try {
         canvas.resize(1024, -1);
-    } catch (const std::invalid_argument&) {
+    } catch (const InvalidValueException&) {
         threw = true;
     }
     assert(threw && "a negative height is rejected");
