@@ -11,7 +11,8 @@ Ellipse::Ellipse(const Style &style, const Point &position, double width, double
 
 
 
-bool Ellipse::containsPoint(const Point &point, double [[maybe_unused]] tolerance) const {
+
+bool Ellipse::containsPoint(const Point &point, [[maybe_unused]] double  tolerance) const {
     double x = point.getX();
     double y = point.getY();
     double centerX = getPosition().getX() + getWidth() / 2;

@@ -4,6 +4,7 @@
 #include "Line.h"
 #include <stdexcept>
 #include "internal/JsonHelper.h"
+#include "internal/ColorHelper.h"
 namespace{
     Line::Diagonal diagonalFromString(const std::string& directionStr) {
         if (directionStr == "TopLeftToBottomRight") {
@@ -86,5 +87,11 @@ bool Line::containsPoint(const Point &point, double tolerance) const{
         return true;
     }
     return false;
-
+    
 }
+nlohmann::json Line::toJson() const  {
+        nlohmann::json json;
+        json = Shape::toJson();
+        json["direction"] = diagonalToString(lineDirection);
+        return json;
+    }

@@ -6,6 +6,7 @@
 #define PROIECTPOO_SHAPE_H
 #include "Style.h"
 #include "Point.h"
+#include <json/json.hpp>
 #include <string>
 #include <memory>
 class Shape{
@@ -36,6 +37,7 @@ public:
     virtual std::string getShapeType() const = 0;
     Point getPosition() const { return position; }
     virtual void validateSize(double newWidth, double newHeight) const;
+    virtual nlohmann::json toJson() const;
     virtual ~Shape() = default;
     
 

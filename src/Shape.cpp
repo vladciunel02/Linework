@@ -4,6 +4,7 @@
 #include "Shape.h"
 #include <stdexcept>
 #include <cmath>
+#include "internal/ColorHelper.h"
 
 Shape::Shape(const Style &style, const Point &position, double width, double height)
     : style{style}, position{position}, width{width}, height{height} {
@@ -61,4 +62,17 @@ std::ostream& operator<<(std::ostream& os, const Shape& shape) {
     os << shape.getShapeType() << " at " << shape.position << " with width " << shape.width
        << ", height " << shape.height << ", style: " << shape.style;
     return os;
+}
+
+nlohmann::json Shape::toJson() const {
+    nlohmann::json shapeJson;
+    shapeJson["type"] = getShapeType();
+    shapeJson["position"]["x"] = getPosition().getX();
+    shapeJson["position"]["y"] = getPosition().getY();
+    shapeJson["style"]["fill"] = colorToHex(getStyle().getFillColor());
+    shapeJson["style"]["stroke"] = colorToHex(getStyle().getStrokeColor());
+    shapeJson["style"]["strokeWidth"] = getStyle().getStrokeWidth();
+    shapeJson["width"] = getWidth();
+    shapeJson["height"] = getHeight();
+    return shapeJson;
 }

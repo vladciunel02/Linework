@@ -14,7 +14,7 @@
 #include "Rectangle.h"
 #include "internal/JsonHelper.h"
 #include "ShapeFactory.h"
-
+#include "internal/ColorHelper.h"
 namespace{    
     std::unique_ptr<Shape> makeShape(const std::string& type, const Style& style, const Point& position,
                                       double width, double height) {
@@ -27,13 +27,7 @@ namespace{
             throw std::invalid_argument("Unknown shape type: " + type);
         }
     }
-    std::string colorToHex(const Color& color) {
-        std::ostringstream oss;
-        oss << std::hex << std::setw(2) << std::setfill('0') << static_cast<int>(color.getR())
-            << std::setw(2) << std::setfill('0') << static_cast<int>(color.getG())
-            << std::setw(2) << std::setfill('0') << static_cast<int>(color.getB());
-        return "#" + oss.str();
-    }
+   
 }
 Drawing::Drawing(const std::string& name, const Canvas& canvas) : name(name), canvas(canvas) {
     if(!isValidName(name)) {
@@ -133,14 +127,7 @@ nlohmann::json Drawing::saveToJson(const Drawing& drawing) {
         
         for(const auto& shape : layer.getShapes()) {
             nlohmann::json shapeJson;
-            shapeJson["type"] = shape->getShapeType();
-            shapeJson["position"]["x"] = shape->getPosition().getX();
-            shapeJson["position"]["y"] = shape->getPosition().getY();
-            shapeJson["style"]["fill"] = colorToHex(shape->getStyle().getFillColor());
-            shapeJson["style"]["stroke"] = colorToHex(shape->getStyle().getStrokeColor());
-            shapeJson["style"]["strokeWidth"] = shape->getStyle().getStrokeWidth();
-            shapeJson["width"] = shape->getWidth();
-            shapeJson["height"] = shape->getHeight();
+            shapeJson = shape->toJson();
             layerJson["shapes"].push_back(shapeJson);
         }
         json["layers"].push_back(layerJson);
