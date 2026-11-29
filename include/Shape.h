@@ -20,11 +20,11 @@ public:
     void moveTo(const Point &newPosition);
     void moveBy(double xOffset, double yOffset);
     void resize(double newWidth, double newHeight);
-    void setFillColor(const Color& color);
     void setStrokeColor(const Color& color);
     void setStrokeWidth(double newWidth);
-    void setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth);
     void scale(double factor);
+    virtual void setFillColor(const Color& color);
+    virtual void setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth);
     virtual bool containsPoint(const Point &point, double tolerance) const = 0;
     virtual std::unique_ptr<Shape> clone() const = 0;
     virtual double perimeter() const = 0;
@@ -38,7 +38,6 @@ public:
     Point getPosition() const { return position; }
     virtual void validateSize(double newWidth, double newHeight) const;
     virtual nlohmann::json toJson() const;
-    virtual void changeFillColor(const Color& color) { style.setFillColor(color); }
     virtual ~Shape() = default;
     
 

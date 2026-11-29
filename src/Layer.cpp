@@ -5,10 +5,11 @@
 #include <stdexcept>
 #include <cctype>
 #include "internal/NameHelper.h"
+#include "Exceptions.h"
 
 Layer::Layer(const std::string& name) : name(name) {
     if(!isValidName(name)) {
-        throw std::invalid_argument("Invalid layer name");
+        throw InvalidValueException("Invalid layer name");
     }
 }
 Layer::Layer(const Layer& other) : name(other.name), visible(other.visible) {
@@ -19,7 +20,7 @@ Layer::Layer(const Layer& other) : name(other.name), visible(other.visible) {
 
 void Layer::rename(const std::string &newName){
     if(!isValidName(newName)){
-        throw std::invalid_argument("Invalid layer name");
+        throw InvalidValueException("Invalid layer name");
     }
     name = newName;
 }
@@ -39,7 +40,7 @@ void Layer::deleteShape(const Shape* shape) {
             return;
         }
     }
-    throw std::invalid_argument("Shape not found in the layer");
+    throw NotFoundException("Shape not found in the layer");
 }
 void Layer::bringToFront(const Shape* shape){
     for(auto it = shapes.begin(); it != shapes.end(); ++it) {
@@ -50,7 +51,7 @@ void Layer::bringToFront(const Shape* shape){
             return;
         }
     }
-        throw std::invalid_argument("Shape not found in the layer");
+        throw NotFoundException("Shape not found in the layer");
     
 }
 
@@ -63,12 +64,12 @@ void Layer::sendToBack(const Shape* shape){
             return;
         }
     }
-    throw std::invalid_argument("Shape not found in the layer");
+    throw NotFoundException("Shape not found in the layer");
 }
 
 void Layer::addShape(std::unique_ptr<Shape> shape) {
     if(!shape) {
-        throw std::invalid_argument("Cannot add a null shape");
+        throw InvalidValueException("Cannot add a null shape");
     }
     shapes.push_back(std::move(shape));
 }

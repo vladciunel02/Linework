@@ -5,6 +5,7 @@
 #include <stdexcept>
 #include "internal/JsonHelper.h"
 #include "internal/ColorHelper.h"
+#include "Exceptions.h"
 namespace{
     Line::Diagonal diagonalFromString(const std::string& directionStr) {
         if (directionStr == "TopLeftToBottomRight") {
@@ -95,6 +96,6 @@ nlohmann::json Line::toJson() const  {
         json["direction"] = diagonalToString(lineDirection);
         return json;
     }
-void Line::changeFillColor(const Color& color) {
-    
+void Line::setFillColor(const Color& color) {
+    throw InvalidOperationException("Cannot set fill color for a line. Use stroke color instead.");
 }

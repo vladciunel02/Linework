@@ -7,6 +7,7 @@
 #include "Rectangle.h"
 #include "Line.h"
 #include <stdexcept>
+#include "Exceptions.h"
 
 std::map<std::string, std::function<std::unique_ptr<Shape>(const nlohmann::json&)>> ShapeFactory::shapeCreators = {
     {"Ellipse", Ellipse::fromJson},
@@ -19,6 +20,6 @@ std::unique_ptr<Shape> ShapeFactory::createShape(const nlohmann::json& json){
     if(it != shapeCreators.end()){
         return it->second(json);
     } else {
-        throw std::invalid_argument("Unknown shape type: " + type);
+        throw InvalidValueException("Unknown shape type: " + type);
     }
 }

@@ -6,11 +6,12 @@
 #include <iostream>
 #include <stdexcept>
 #include <cmath>
+#include "Exceptions.h"
 Style::Style(const Color &fillColor, const Color &strokeColor, double strokeWidth)
     : fillColor(fillColor), strokeColor(strokeColor), strokeWidth(strokeWidth) {
         //cheking the strokeWidth value ( to also pass NaN < 0)
         if(strokeWidth < 0 || std::isnan(strokeWidth)) {
-            throw std::invalid_argument("Stroke width must be a non-negative number.");
+            throw InvalidValueException("Stroke width must be a non-negative number.");
         }
     }
 

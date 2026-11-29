@@ -1,4 +1,5 @@
 #include "Color.h"
+#include "Exceptions.h"
 #include <stdexcept>
 #include <cctype>
 
@@ -20,7 +21,7 @@ bool Color::isValidColor(const std::string&  hex) {
 
 void Color::setColorFromHex(const std::string& hex){
     if(!isValidColor(hex)) {
-        throw std::invalid_argument("Invalid color format");
+        throw InvalidValueException("Invalid color format");
     }
     r = static_cast<std::uint8_t>(std::stoi(hex.substr(1, 2), nullptr, 16));
     g = static_cast<std::uint8_t>(std::stoi(hex.substr(3, 2), nullptr, 16));
@@ -29,7 +30,7 @@ void Color::setColorFromHex(const std::string& hex){
 
 Color::Color(const std::string& hex) {
     if (!isValidColor(hex)) {
-        throw std::invalid_argument("Invalid color format");
+        throw InvalidValueException("Invalid color format");
     }
     setColorFromHex(hex);
 }

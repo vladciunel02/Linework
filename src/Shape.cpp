@@ -2,6 +2,7 @@
 // Created by vlad on 10/26/26.
 //
 #include "Shape.h"
+#include "Exceptions.h"
 #include <stdexcept>
 #include <cmath>
 #include "internal/ColorHelper.h"
@@ -13,15 +14,15 @@ Shape::Shape(const Style &style, const Point &position, double width, double hei
     }
 void Shape::validateSize (double newWidth, double newHeight) const {
     if (newWidth <= 0 || newHeight <= 0) {
-        throw std::invalid_argument("Width and height must be positive.");
+        throw InvalidValueException("Width and height must be positive.");
     }
 }
 void Shape::checkFiniteSize(double newWidth, double newHeight) {
     if (!std::isfinite(newWidth) || !std::isfinite(newHeight)) {
-        throw std::invalid_argument("Width and height must be finite numbers.");
+        throw InvalidValueException("Width and height must be finite numbers.");
     }
     if(newWidth < 0 || newHeight < 0) {
-        throw std::invalid_argument("Width and height must be positive.");
+        throw InvalidValueException("Width and height must be positive.");
     }
 }
 void Shape::moveTo(const Point &newPosition) {
@@ -54,9 +55,12 @@ void Shape::setStyle(const Color& fillColor, const Color& strokeColor, double st
 }
 void Shape::scale(double factor) {
     if (factor <= 0) {
-        throw std::invalid_argument("Scale factor must be positive.");
+        throw InvalidValueException("Scale factor must be positive.");
     }
     resize(width * factor, height * factor);
+}
+void Shape::setFillColor(const Color& color) {
+    style.setFillColor(color);
 }
 std::ostream& operator<<(std::ostream& os, const Shape& shape) {
     os << shape.getShapeType() << " at " << shape.position << " with width " << shape.width

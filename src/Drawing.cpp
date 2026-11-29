@@ -12,6 +12,7 @@
 #include "Shape.h"
 #include "Ellipse.h"
 #include "Rectangle.h"
+#include "Exceptions.h"
 #include "internal/JsonHelper.h"
 #include "ShapeFactory.h"
 #include "internal/ColorHelper.h"
@@ -24,21 +25,21 @@ namespace{
             return std::make_unique<Rectangle>(style, position, width, height);
         } 
         else {
-            throw std::invalid_argument("Unknown shape type: " + type);
+            throw InvalidOperationException("Unknown shape type: " + type);
         }
     }
    
 }
 Drawing::Drawing(const std::string& name, const Canvas& canvas) : name(name), canvas(canvas) {
     if(!isValidName(name)) {
-        throw std::invalid_argument("Invalid drawing name");
+        throw InvalidValueException("Invalid drawing name");
     }
 }
 
 void Drawing::addLayer(const Layer& layer) {
     for(const auto& existingLayer : layers) {
         if(existingLayer.getName() == layer.getName()) {
-            throw std::invalid_argument("Layer with the same name already exists");
+            throw InvalidOperationException("Layer with the same name already exists");
         }
     }
     layers.push_back(layer);
@@ -50,7 +51,7 @@ void Drawing::removeLayer(const std::string& layerName) {
             return;
         }
     }
-    throw std::invalid_argument("Layer not found");
+    throw NotFoundException("Layer not found");
 }
 Layer& Drawing::getLayer(const std::string& layerName) {
     for(auto& layer : layers){
@@ -58,7 +59,7 @@ Layer& Drawing::getLayer(const std::string& layerName) {
             return layer;
         }
     }
-    throw std::invalid_argument("Layer not found");
+    throw NotFoundException("Layer not found");
 }
 Shape* Drawing::getShapeUnderCursor(const Point& cursorPosition, double tolerance) {
     Layer* layer = getLayerUnderCursor(cursorPosition, tolerance);
@@ -81,12 +82,12 @@ Layer* Drawing::getLayerUnderCursor(const Point& cursorPosition, double toleranc
 }
 void Drawing::renameLayer(const std::string& oldName, const std::string& newName) {
     if(newName == oldName) {
-        throw std::invalid_argument("New name is the same as the old name");
+        throw InvalidValueException("New name is the same as the old name");
     }
     Layer& layer = getLayer(oldName);
     for(const auto& existingLayer : layers) {
         if(existingLayer.getName() == newName) {
-            throw std::invalid_argument("Layer with the same name already exists");
+            throw InvalidValueException("Layer with the same name already exists");
         }
     }
     layer.rename(newName);
@@ -94,7 +95,7 @@ void Drawing::renameLayer(const std::string& oldName, const std::string& newName
 Drawing Drawing::loadFromFile(const std::string& filename) {
     std::ifstream file(filename);
     if(!file.is_open()){
-        throw std::runtime_error("Could not open file" + filename);
+        throw FileException("Could not open file" + filename);
     }
     nlohmann::json json = nlohmann::json::parse(file);
     std::string drawingName = json.at("name").get<std::string>(); // convert to std::string
@@ -138,7 +139,7 @@ void Drawing::saveToFile(const std::string& filename) const {
     nlohmann::json json = saveToJson(*this);
     std::ofstream file(filename);
     if(!file.is_open()){
-        throw std::runtime_error("Could not open file" + filename);
+        throw FileException("Could not open file" + filename);
     }
     file << std::setw(4) << json << std::endl;
 }
@@ -152,13 +153,13 @@ Shape* Drawing::createShape(const std::string& layerName,
 }
 void Drawing::resizeCanvas(int newWidth, int newHeight) {
     if(newWidth <= 0 || newHeight <= 0) {
-        throw std::invalid_argument("Canvas dimensions must be positive");
+        throw InvalidValueException("Canvas dimensions must be positive");
     }
     canvas.resize(newWidth, newHeight);
 }
 void Drawing::setName(const std::string& newName) {
     if(!isValidName(newName)) {
-        throw std::invalid_argument("Invalid drawing name");
+        throw InvalidValueException("Invalid drawing name");
     }
     name = newName;
 }

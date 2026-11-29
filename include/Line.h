@@ -21,7 +21,7 @@ public:
     double area() const override;
     std::string getShapeType() const override { return "Line"; }
     void validateSize(double newWidth, double newHeight) const override;
-    void changeFillColor(const Color& color) override;
+    void setFillColor(const Color& color) override;
     static std::unique_ptr<Line> fromJson(const nlohmann::json &json);
     nlohmann::json toJson() const override;
     
