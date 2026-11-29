@@ -22,6 +22,8 @@ public:
     std::string getShapeType() const override { return "Line"; }
     void validateSize(double newWidth, double newHeight) const override;
     void setFillColor(const Color& color) override;
+    void setStyle([[maybe_unused]]const Color& fillColor, const Color& strokeColor, double strokeWidth) override;
+    void flip();
     static std::unique_ptr<Line> fromJson(const nlohmann::json &json);
     nlohmann::json toJson() const override;
     

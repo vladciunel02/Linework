@@ -25,7 +25,7 @@ namespace{
             return std::make_unique<Rectangle>(style, position, width, height);
         } 
         else {
-            throw InvalidOperationException("Unknown shape type: " + type);
+            throw InvalidValueException("Unknown shape type: " + type);
         }
     }
    
@@ -39,7 +39,7 @@ Drawing::Drawing(const std::string& name, const Canvas& canvas) : name(name), ca
 void Drawing::addLayer(const Layer& layer) {
     for(const auto& existingLayer : layers) {
         if(existingLayer.getName() == layer.getName()) {
-            throw InvalidOperationException("Layer with the same name already exists");
+            throw InvalidValueException("Layer with the same name already exists");
         }
     }
     layers.push_back(layer);
@@ -95,7 +95,7 @@ void Drawing::renameLayer(const std::string& oldName, const std::string& newName
 Drawing Drawing::loadFromFile(const std::string& filename) {
     std::ifstream file(filename);
     if(!file.is_open()){
-        throw FileException("Could not open file" + filename);
+        throw FileException("Could not open file " + filename);
     }
     nlohmann::json json = nlohmann::json::parse(file);
     std::string drawingName = json.at("name").get<std::string>(); // convert to std::string

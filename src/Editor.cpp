@@ -3,6 +3,7 @@
 //
 #include "Editor.h"
 #include "Exceptions.h"
+#include "Line.h"
 #include <stdexcept>
 #include <sstream>
 #include <utility>
@@ -51,12 +52,12 @@ namespace{
     }
     bool isModifyingAction(const std::string& action) {
     // comenzile care schimba desenul si pot fi anulate cu undo
-    static const std::array<std::string, 23> modifyingActions = {
+    static const std::array<std::string, 24> modifyingActions = {
         "move", "moveto", "resize", "front", "back", "delete",
         "fill", "stroke", "strokewidth", "style",
         "rect", "ellipse",
         "add", "remove", "rename", "duplicate", "hide", "show",
-        "load", "canvas", "title", "clear", "scale"
+        "load", "canvas", "title", "clear", "scale", "flip"
     };
     return std::ranges::find(modifyingActions, action) != modifyingActions.end();
 }
@@ -191,6 +192,9 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         throw InvalidValueException("Invalid layer name for " + firstWord + " action");
     }
     Editor::setLayerVisibility(layerName, firstWord == "show", os);
+    }
+    else if(firstWord == "flip"){
+        Editor::flipShape(os);
     }
     else if(firstWord == "layers"){
     Editor::listLayers(os);
@@ -351,6 +355,17 @@ void Editor::run(std::istream& is, std::ostream& os){
         }
     }
         
+}
+void Editor::flipShape(std::ostream& os) {
+    requireSelection();
+    // verificam daca forma selectata este de tip Line
+    Line* line = dynamic_cast<Line*>(selectedShape);
+    if(line) {
+        line->flip();
+        os << "Flipped line shape: " << *line << " in layer: " << selectedLayerName << '\n';
+    } else {
+        throw InvalidOperationException("Selected shape is not a line and cannot be flipped");
+    }
 }
 void Editor::saveFile(const std::string& filename, std::ostream& os){
    drawing.saveToFile(filename);
@@ -539,6 +554,7 @@ void Editor::help(std::ostream& os){
     os << "  clear layerName - Clear all shapes from a layer\n";
     os << "  add layerName - Add a new layer\n";
     os << "  delete - Delete the selected shape\n";
+    os << "  flip - Flip the selected line shape\n";
     os << "  resize newWidth newHeight - Resize the selected shape\n";
     os << "  save filename - Save the current drawing to a file\n";
     os << "  load filename - Load a drawing from a file\n";

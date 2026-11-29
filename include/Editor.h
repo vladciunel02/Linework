@@ -52,6 +52,7 @@
         void resizeCanvas(double newWidth, double newHeight, std::ostream& os);
         void scaleShape(double factor, std::ostream& os);
         void history(std::ostream& os) const;
+        void flipShape(std::ostream& os);
 
     };
     #endif //PROIECTPOO_EDITOR_H
