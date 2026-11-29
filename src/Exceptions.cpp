@@ -4,17 +4,18 @@
 #include "Exceptions.h"
 
 
-LineException::LineException(const std::string& message)
+
+LineworkException::LineworkException(const std::string& message)
     : std::runtime_error(message) {}
 
 InvalidValueException::InvalidValueException(const std::string& message)
-    : LineException(message) {}
+    : LineworkException(message) {}
 
 NotFoundException::NotFoundException(const std::string& message)
-    : LineException(message) {}
+    : LineworkException(message) {}
 
 InvalidOperationException::InvalidOperationException(const std::string& message)
-    : LineException(message) {}
+    : LineworkException(message) {}
 
 FileException::FileException(const std::string& message)
-    : LineException(message) {}
+    : LineworkException(message) {}

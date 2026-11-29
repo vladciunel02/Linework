@@ -6,26 +6,26 @@
 #include <stdexcept>
 #include <string>
 
-class LineException : public std::runtime_error {
+class LineworkException : public std::runtime_error {
 public:
-    explicit LineException(const std::string& message);
+    explicit LineworkException(const std::string& message);
 };
-class InvalidValueException : public LineException {
+class InvalidValueException : public LineworkException {
 public:
     explicit InvalidValueException(const std::string& message);
 };
 
-class NotFoundException : public LineException {
+class NotFoundException : public LineworkException {
 public:
     explicit NotFoundException(const std::string& message);
 };
 
-class InvalidOperationException : public LineException {
+class InvalidOperationException : public LineworkException {
 public:
     explicit InvalidOperationException(const std::string& message);
 };
 
-class FileException : public LineException {
+class FileException : public LineworkException {
 public:
     explicit FileException(const std::string& message);
 };
