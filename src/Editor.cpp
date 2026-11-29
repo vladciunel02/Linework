@@ -2,6 +2,7 @@
 // Created by vlad on 10/30/26.
 //
 #include "Editor.h"
+#include "Exceptions.h"
 #include <stdexcept>
 #include <sstream>
 #include <utility>
@@ -11,7 +12,7 @@ namespace{
         double x = 0;
         double y = 0;
         if(!(iss >> x >> y)) {
-            throw std::invalid_argument("Invalid coordinates for " + actionName + " action");
+            throw InvalidValueException("Invalid coordinates for " + actionName + " action");
         }
         auto pair = std::make_pair(x, y);
         return pair;
@@ -20,7 +21,7 @@ namespace{
         std::string layerName1;
         std::string layerName2;
         if(!(iss >> layerName1 >> layerName2)) {
-            throw std::invalid_argument("Invalid layer names for " + actionName + " action");
+            throw InvalidValueException("Invalid layer names for " + actionName + " action");
         }
         return std::make_pair(layerName1, layerName2);
     }
@@ -29,7 +30,7 @@ namespace{
         std::string strokeColor;
         double strokeWidth = 0;
         if(!(iss >> fillColor >> strokeColor >> strokeWidth)) {
-            throw std::invalid_argument("Invalid style parameters for " + actionName + " action");
+            throw InvalidValueException("Invalid style parameters for " + actionName + " action");
         }
         return std::make_tuple(fillColor, strokeColor, strokeWidth);
     }
@@ -44,7 +45,7 @@ namespace{
         double strokeWidth = 0;
 
         if(!(iss >> layerName >> x >> y >> width >> height >> fillColor >> strokeColor >> strokeWidth)) {
-            throw std::invalid_argument("Invalid shape parameters for " + actionName + " action");
+            throw InvalidValueException("Invalid shape parameters for " + actionName + " action");
         }
         return std::make_tuple(layerName, x, y, width, height, fillColor, strokeColor, strokeWidth);
     }
@@ -64,7 +65,7 @@ Editor::Editor(const Drawing& drawing) : drawing(drawing){}
 
 void Editor::requireSelection() const {
     if(!selectedShape || selectedLayerName.empty()) {
-        throw std::invalid_argument("No shape selected");
+        throw InvalidOperationException("No shape selected");
     }
 }
 void Editor::clearSelection() {
@@ -76,7 +77,7 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     std::string firstWord;
     iss >> firstWord; //ne ia primul cuvant din actiune pana da de spatiu , care e comanda
     if(firstWord.empty()){
-        throw std::invalid_argument("Action cannot be empty");
+        throw InvalidValueException("Action cannot be empty");
     }
     const bool modifies = isModifyingAction(firstWord);
     const Drawing beforeAction = drawing; // salvam starea curenta a desenului
@@ -115,14 +116,14 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     else if(firstWord == "remove"){
         std::string layerName;
         if(!(iss >> layerName)) {
-            throw std::invalid_argument("Invalid layer name for remove action");
+            throw InvalidValueException("Invalid layer name for remove action");
         }
         Editor::remove(layerName, os);
     }
     else if(firstWord == "add"){
         std::string layerName;
         if(!(iss >> layerName)) {
-            throw std::invalid_argument("Invalid layer name for add action");
+            throw InvalidValueException("Invalid layer name for add action");
         }
         Editor::add(layerName, os);
     }
@@ -136,35 +137,35 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     else if(firstWord =="save"){
         std::string filename;
         if(!(iss >> filename)) {
-            throw std::invalid_argument("Invalid filename for save action");
+            throw InvalidValueException("Invalid filename for save action");
         }
         Editor::saveFile(filename, os);
     }
     else if(firstWord == "load"){
         std::string filename;
         if(!(iss >> filename)) {
-            throw std::invalid_argument("Invalid filename for load action");
+            throw InvalidValueException("Invalid filename for load action");
         }
         Editor::loadFile(filename, os);
     }
     else if(firstWord == "fill"){
         std::string color;
         if(!(iss >> color)) {
-            throw std::invalid_argument("Invalid color for fill action");
+            throw InvalidValueException("Invalid color for fill action");
         }
         Editor::fillShape(color, os);
     }
     else if(firstWord == "stroke"){
         std::string color;
         if(!(iss >> color)) {
-            throw std::invalid_argument("Invalid color for stroke action");
+            throw InvalidValueException("Invalid color for stroke action");
         }
         Editor::strokeShape(color, os);
     }
     else if(firstWord == "strokewidth"){
         double width = 0;
         if(!(iss >> width)) {
-            throw std::invalid_argument("Invalid width for strokewidth action");
+            throw InvalidValueException("Invalid width for strokewidth action");
         }
         Editor::strokeWidthShape(width, os);
     }
@@ -187,7 +188,7 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     else if(firstWord == "hide" || firstWord == "show"){
     std::string layerName;
     if(!(iss >> layerName)) {
-        throw std::invalid_argument("Invalid layer name for " + firstWord + " action");
+        throw InvalidValueException("Invalid layer name for " + firstWord + " action");
     }
     Editor::setLayerVisibility(layerName, firstWord == "show", os);
     }
@@ -212,7 +213,7 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     else if(firstWord == "scale"){
         double factor = 0;
         if(!(iss >> factor)) {
-            throw std::invalid_argument("Invalid scale factor for scale action");
+            throw InvalidValueException("Invalid scale factor for scale action");
         }
         Editor::scaleShape(factor, os);
     }
@@ -220,14 +221,14 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         int newWidth = 0;
         int newHeight = 0;
         if(!(iss >> newWidth >> newHeight)) {
-            throw std::invalid_argument("Invalid dimensions for canvas action");
+            throw InvalidValueException("Invalid dimensions for canvas action");
         }
         Editor::resizeCanvas(newWidth, newHeight, os);
     }
     else if(firstWord == "title"){
         std::string newTitle;
         if(!(iss >> newTitle)) {
-            throw std::invalid_argument("Invalid title for title action");
+            throw InvalidValueException("Invalid title for title action");
         }
         Editor::title(newTitle, os);
     }
@@ -237,12 +238,12 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     else if(firstWord == "clear"){
         std::string layerName;
         if(!(iss >> layerName)) {
-            throw std::invalid_argument("Invalid layer name for clear action");
+            throw InvalidValueException("Invalid layer name for clear action");
         }
         Editor::clearLayer(layerName, os);
     }
     else {
-        throw std::invalid_argument("Unknown action: " + firstWord);
+        throw InvalidValueException("Unknown action: " + firstWord);
     }
     if(modifies) {
         undoStack.push_back(beforeAction);
@@ -343,8 +344,10 @@ void Editor::run(std::istream& is, std::ostream& os){
         os << " > " << command << '\n';
         try {
             executeAction(command, os);
-        }catch(const std::exception& e) {
+        } catch (const LineworkException& e) {
             os << "Error: " << e.what() << '\n';
+        } catch (const std::exception& e) {
+            os << "Unexpected error: " << e.what() << '\n';
         }
     }
         
@@ -448,7 +451,7 @@ void Editor::history(std::ostream& os) const {
 }
 void Editor::undo(std::ostream& os){
     if(undoStack.empty()) {
-        throw std::invalid_argument("Nothing to undo");
+        throw NotFoundException("Nothing to undo");
     }
     redoStack.push_back(drawing); // salvam starea curenta pentru redo
     drawing = undoStack.back(); // revenim la starea anterioara
@@ -458,7 +461,7 @@ void Editor::undo(std::ostream& os){
 }
 void Editor::redo(std::ostream& os){
     if(redoStack.empty()) {
-        throw std::invalid_argument("Nothing to redo");
+        throw NotFoundException("Nothing to redo");
     }
     undoStack.push_back(drawing); // salvam starea curenta pentru undo
     drawing = redoStack.back(); 

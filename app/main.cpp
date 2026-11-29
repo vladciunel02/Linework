@@ -10,7 +10,7 @@
 #include "Color.h"
 #include "Drawing.h"
 #include "Editor.h"
-
+#include "Exceptions.h"
 
 int main() {
     
@@ -18,9 +18,12 @@ int main() {
         const Drawing drawing = Drawing::loadFromFile("assets/drawing.json");
         Editor editor{drawing};
         editor.run(std::cin, std::cout);
+    } catch (const FileException& e) {
+        std::cout << "Could not read the drawing file: " << e.what() << '\n';
+    } catch (const LineworkException& e) {
+        std::cout << "The drawing file contains invalid data: " << e.what() << '\n';
     } catch (const std::exception& e) {
-        // fisier lipsa, JSON invalid sau date invalide in fisier
-        std::cout << "Could not load the drawing: " << e.what() << '\n';
+        std::cout << "Unexpected error while loading the drawing: " << e.what() << '\n';
     }
 
     sf::RenderWindow window;

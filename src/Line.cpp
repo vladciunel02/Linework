@@ -13,7 +13,7 @@ namespace{
         } else if (directionStr == "BottomLeftToTopRight") {
             return Line::Diagonal::BottomLeftToTopRight;
         } else {
-            throw std::invalid_argument("Invalid line direction: " + directionStr);
+            throw InvalidValueException("Invalid line direction: " + directionStr);
         }
     }
     std::string diagonalToString(Line::Diagonal direction) {
@@ -23,7 +23,7 @@ namespace{
             case Line::Diagonal::BottomLeftToTopRight:
                 return "BottomLeftToTopRight";
             default:
-                throw std::invalid_argument("Invalid line direction");
+                throw InvalidValueException("Invalid line direction");
         }
     }
 }
@@ -53,7 +53,7 @@ std::unique_ptr<Line> Line::fromJson(const nlohmann::json &json) {
 }
 void Line::validateSize(double newWidth, double newHeight) const{
     if(newWidth == 0 && newHeight == 0) {
-        throw std::invalid_argument("A line needs at least one non-zero dimension");
+        throw InvalidValueException("A line needs at least one non-zero dimension");
     }
 }
 bool Line::containsPoint(const Point &point, double tolerance) const{
@@ -96,6 +96,6 @@ nlohmann::json Line::toJson() const  {
         json["direction"] = diagonalToString(lineDirection);
         return json;
     }
-void Line::setFillColor(const Color& color) {
+void Line::setFillColor([[maybe_unused]] const Color& color) {
     throw InvalidOperationException("Cannot set fill color for a line. Use stroke color instead.");
 }
