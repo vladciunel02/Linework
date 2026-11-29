@@ -15,6 +15,7 @@ public:
     Color getFillColor() const { return fillColor; }
     Color getStrokeColor() const { return strokeColor; }
     double getStrokeWidth() const { return strokeWidth; }
+    void setFillColor(const Color &newFillColor) { fillColor = newFillColor; }
     friend std::ostream& operator<<(std::ostream& os, const Style& style);
 };
 

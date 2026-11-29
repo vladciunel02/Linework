@@ -95,3 +95,6 @@ nlohmann::json Line::toJson() const  {
         json["direction"] = diagonalToString(lineDirection);
         return json;
     }
+void Line::changeFillColor(const Color& color) {
+    
+}

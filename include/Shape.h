@@ -38,6 +38,7 @@ public:
     Point getPosition() const { return position; }
     virtual void validateSize(double newWidth, double newHeight) const;
     virtual nlohmann::json toJson() const;
+    virtual void changeFillColor(const Color& color) { style.setFillColor(color); }
     virtual ~Shape() = default;
     
 
