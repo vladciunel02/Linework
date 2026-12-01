@@ -131,8 +131,14 @@ clear
 remove Temp
 
 select 100 340
+flip
 select 220 400
 info
+fill #FF0000
+flip
+select 100 331
+undo
+select 100 469
 resize 280 0
 select 220 320
 resize 0 0
@@ -140,6 +146,8 @@ scale 2
 undo
 select 220 320
 info
+select 100 100
+flip
 
 title Ciorna
 title DesenFinal
