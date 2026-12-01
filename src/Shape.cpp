@@ -12,6 +12,9 @@ Shape::Shape(const Style &style, const Point &position, double width, double hei
         checkFiniteSize(width, height);
 
     }
+void Shape::describeExtra(std::ostream& os) const {
+    // it does nothing in base class
+}
 void Shape::describe(std::ostream& os) const {
     os << getShapeType() << " at " << position << " with width " << width
        << ", height " << height << ", style: " << style;
