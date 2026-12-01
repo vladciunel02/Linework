@@ -16,6 +16,7 @@ private:
     double width;
     double height;
     static void checkFiniteSize(double newWidth, double newHeight);
+    virtual void describeExtra(std::ostream& os) const;
 public:
     void moveTo(const Point &newPosition);
     void moveBy(double xOffset, double yOffset);
@@ -23,6 +24,7 @@ public:
     void setStrokeColor(const Color& color);
     void setStrokeWidth(double newWidth);
     void scale(double factor);
+    void describe(std::ostream& os) const;
     virtual void setFillColor(const Color& color);
     virtual void setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth);
     virtual bool containsPoint(const Point &point, double tolerance) const = 0;

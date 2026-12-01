@@ -29,7 +29,7 @@ namespace{
 }
 Line::Line(const Style &style, const Point &position, double width, double height, Diagonal direction)
     : Shape(style, position, width, height), lineDirection(direction) {
-        validateSize(width, height);
+        Line::validateSize(width, height);
     }
 
 std::unique_ptr<Shape> Line::clone() const{
@@ -109,4 +109,7 @@ void Line::flip() {
     } else {
         lineDirection = Diagonal::TopLeftToBottomRight;
     }
+}
+void Line::describeExtra(std::ostream& os) const {
+    os << ", direction: " << diagonalToString(lineDirection);
 }

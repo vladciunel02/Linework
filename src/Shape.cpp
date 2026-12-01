@@ -12,6 +12,15 @@ Shape::Shape(const Style &style, const Point &position, double width, double hei
         checkFiniteSize(width, height);
 
     }
+void Shape::describe(std::ostream& os) const {
+    os << getShapeType() << " at " << position << " with width " << width
+       << ", height " << height << ", style: " << style;
+    describeExtra(os);
+}
+std::ostream& operator<<(std::ostream& os, const Shape& shape) {
+    shape.describe(os);
+    return os;
+}
 void Shape::validateSize (double newWidth, double newHeight) const {
     if (newWidth <= 0 || newHeight <= 0) {
         throw InvalidValueException("Width and height must be positive.");
@@ -58,11 +67,7 @@ void Shape::scale(double factor) {
 void Shape::setFillColor(const Color& color) {
     style.setFillColor(color);
 }
-std::ostream& operator<<(std::ostream& os, const Shape& shape) {
-    os << shape.getShapeType() << " at " << shape.position << " with width " << shape.width
-       << ", height " << shape.height << ", style: " << shape.style;
-    return os;
-}
+
 
 nlohmann::json Shape::toJson() const {
     nlohmann::json shapeJson;

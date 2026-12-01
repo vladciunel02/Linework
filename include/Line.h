@@ -24,6 +24,7 @@ public:
     void setFillColor(const Color& color) override;
     void setStyle([[maybe_unused]]const Color& fillColor, const Color& strokeColor, double strokeWidth) override;
     void flip();
+    void describeExtra(std::ostream& os) const override;
     static std::unique_ptr<Line> fromJson(const nlohmann::json &json);
     nlohmann::json toJson() const override;
     
