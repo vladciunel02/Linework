@@ -68,7 +68,8 @@ void Shape::scale(double factor) {
     resize(width * factor, height * factor);
 }
 void Shape::setFillColor(const Color& color) {
-    style.setFillColor(color);
+    Style newStyle(color, style.getStrokeColor(), style.getStrokeWidth());
+    style = newStyle;
 }
 
 
