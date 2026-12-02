@@ -85,6 +85,12 @@ void Layer::addShape(std::unique_ptr<Shape> shape) {
     }
     return os;
 }
+void swap(Layer& first, Layer& second) noexcept {
+    using std::swap;
+    swap(first.name, second.name);
+    swap(first.shapes, second.shapes);
+    swap(first.visible, second.visible);
+}
 void Layer::setVisible(bool newVisible) {
     visible = newVisible;
 }
@@ -92,15 +98,7 @@ void Layer::setVisible(bool newVisible) {
 void Layer::clear() {
     shapes.clear();
 }
-Layer &Layer::operator=(const Layer& other) {
-    if(this == &other) {
-        return *this;
-    }
-    name = other.name;
-    visible = other.visible;
-    shapes.clear();
-    for(const auto& shape : other.shapes) {
-        shapes.push_back(shape->clone());
-    }
+Layer &Layer::operator=(Layer& other) {
+    swap(*this, other);
     return *this;
 }

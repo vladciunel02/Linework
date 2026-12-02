@@ -30,7 +30,8 @@ class Layer{
     const std::vector<std::unique_ptr<Shape>>& getShapes() const { return shapes; }
     Shape* getShapeUnderCursor(const Point &cursorPosition, double tolerance);
     friend std::ostream& operator<<(std::ostream& os, const Layer& layer);
-    Layer& operator=(const Layer& other);
+    friend void swap(Layer& first, Layer& second) noexcept;
+    Layer& operator=( Layer& other);
     ~Layer() = default;
     
 };

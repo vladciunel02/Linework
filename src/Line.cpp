@@ -100,8 +100,7 @@ void Line::setFillColor([[maybe_unused]] const Color& color) {
     throw InvalidOperationException("Cannot set fill color for a line. Use stroke color instead.");
 }
 void Line::setStyle([[maybe_unused]] const Color& fillColor, const Color& strokeColor, double strokeWidth) {
-    getStyle().setStrokeColor(strokeColor);
-    getStyle().setStrokeWidth(strokeWidth);
+    Shape::setStyle(getStyle().getFillColor(), strokeColor, strokeWidth);
 }
 void Line::flip() {
     if (lineDirection == Diagonal::TopLeftToBottomRight) {
