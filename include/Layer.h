@@ -31,7 +31,7 @@ class Layer{
     Shape* getShapeUnderCursor(const Point &cursorPosition, double tolerance);
     friend std::ostream& operator<<(std::ostream& os, const Layer& layer);
     friend void swap(Layer& first, Layer& second) noexcept;
-    Layer& operator=( Layer& other);
+    Layer& operator=( Layer other);
     ~Layer() = default;
     
 };

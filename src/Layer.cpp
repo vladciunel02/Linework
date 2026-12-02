@@ -98,7 +98,7 @@ void Layer::setVisible(bool newVisible) {
 void Layer::clear() {
     shapes.clear();
 }
-Layer &Layer::operator=(Layer& other) {
+Layer &Layer::operator=(Layer other) {
     swap(*this, other);
     return *this;
 }
