@@ -251,7 +251,7 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         if(!(iss >> filename)) {
             throw InvalidValueException("Invalid filename for export action");
         }
-        Editor::export(filename, os);
+        Editor::exportSvg(filename, os);
     }
     else {
         throw InvalidValueException("Unknown action: " + firstWord);
