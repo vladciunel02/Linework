@@ -14,11 +14,8 @@
     Style readStyle(const nlohmann::json& json);
      template<typename T>
     std::unique_ptr<T> readBoxShape(const nlohmann::json& json){
-        Point position = readPoint(json.at("position"));
-        Style style = readStyle(json.at("style"));
-        double width = json.at("width").get<double>();
-        double height = json.at("height").get<double>();
-        return std::make_unique<T>(style, position, width, height);
+        return std::make_unique<T>(readStyle(json.at("style")), readPoint(json.at("position")),
+                           json.at("width").get<double>(), json.at("height").get<double>());
     }
     
 #endif //PROIECTPOO_JSONHELPER_H
