@@ -552,8 +552,9 @@ void Editor::exportSvg(const std::string& filename, std::ostream& os) const {
 }
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";
-    os<< "  help - Show this help message\n";
-    os<< " stats - Show statistics about the drawing\n";
+    os << "  help - Show this help message\n";
+    os << "  export filename - Export the current drawing to an SVG file\n";
+    os << "  stats - Show statistics about the drawing\n";
     os << "  print - Print the current drawing\n";
     os << "  select x y - Select a shape at the given coordinates\n";
     os << "  move dx dy - Move the selected shape by the given amounts\n";
