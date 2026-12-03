@@ -13,6 +13,7 @@ public:
     };
 private:
     Diagonal lineDirection;
+    void writeSvgAttributes(std::ostream& os) const override;
 public:
     Line(const Style &style, const Point &position, double width, double height, Diagonal direction);
     bool containsPoint(const Point &point, double tolerance) const override;
@@ -26,7 +27,6 @@ public:
     void flip();
     void describeExtra(std::ostream& os) const override;
     static std::unique_ptr<Line> fromJson(const nlohmann::json &json);
-    void writeSvgAttributes(std::ostream& os) const override;
     nlohmann::json toJson() const override;
     
 };

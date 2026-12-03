@@ -114,9 +114,17 @@ void Line::describeExtra(std::ostream& os) const {
 }
 
 void Line::writeSvgAttributes(std::ostream& os) const {
-    double x1 = getPosition().getX();
-    double y1 = getPosition().getY();
-    double x2 = x1 + getWidth();
-    double y2 = y1 + getHeight();
+    double x1, y1, x2, y2;
+    if(lineDirection == Diagonal::TopLeftToBottomRight) {
+        x1 = getPosition().getX();
+        y1 = getPosition().getY();
+        x2 = getPosition().getX() + getWidth();
+        y2 = getPosition().getY() + getHeight();
+    } else {
+        x1 = getPosition().getX();
+        y1 = getPosition().getY() + getHeight();
+        x2 = getPosition().getX() + getWidth();
+        y2 = getPosition().getY();
+    }
     os << "line x1=\"" << x1 << "\" y1=\"" << y1 << "\" x2=\"" << x2 << "\" y2=\"" << y2 << "\"";
 }

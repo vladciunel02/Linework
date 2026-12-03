@@ -53,6 +53,6 @@
         void scaleShape(double factor, std::ostream& os);
         void history(std::ostream& os) const;
         void flipShape(std::ostream& os);
-
+        void exportSvg(const std::string& filename, std::ostream& os) const;
     };
     #endif //PROIECTPOO_EDITOR_H

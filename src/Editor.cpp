@@ -246,6 +246,13 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         }
         Editor::clearLayer(layerName, os);
     }
+    else if(firstWord == "export"){
+        std::string filename;
+        if(!(iss >> filename)) {
+            throw InvalidValueException("Invalid filename for export action");
+        }
+        Editor::export(filename, os);
+    }
     else {
         throw InvalidValueException("Unknown action: " + firstWord);
     }
@@ -537,6 +544,11 @@ void Editor::stats(std::ostream& os) const {
     os << "Total rectangles: " << totalRectangles << '\n';
     os << "Total ellipses: " << totalEllipses << '\n';
     os << "Total lines: " << totalLines << '\n';
+}
+
+void Editor::exportSvg(const std::string& filename, std::ostream& os) const {
+    drawing.exportToSvg(filename);
+    os << "Exported drawing to SVG file: " << filename << '\n';
 }
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";

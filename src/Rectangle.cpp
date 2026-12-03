@@ -37,7 +37,7 @@ std::unique_ptr<Rectangle> Rectangle::fromJson(const nlohmann::json &json) {
 }
 
 void Rectangle::writeSvgAttributes(std::ostream& os) const{
-    os << "rect x=\"" << getPosition().getX() << "\" y =\"" << getPosition().getY()
+    os << "rect x=\"" << getPosition().getX() << "\" y=\"" << getPosition().getY()
        << "\" width=\"" << getWidth() << "\" height=\"" << getHeight() << "\"";
 }
 

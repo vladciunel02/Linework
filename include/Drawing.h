@@ -34,6 +34,6 @@ public:
     friend std::ostream& operator<<(std::ostream& os, const Drawing& drawing);
     void resizeCanvas(int newWidth, int newHeight);
     void setName(const std::string& newName);
-    
+    void exportToSvg(const std::string& filename) const;
 };
 #endif //PROIECTPOO_DRAWING_H

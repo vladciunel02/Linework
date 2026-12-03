@@ -102,3 +102,16 @@ Layer &Layer::operator=(Layer other) {
     swap(*this, other);
     return *this;
 }
+
+void Layer::writeSvg(std::ostream& os) const {
+    if(!visible) {
+        os << "<g id=\"" << name << "\" style=\"display:none\">\n";
+    } else {
+        os << "<g id=\"" << name << "\">\n";
+    }
+    for(const auto& shape : shapes) {
+        shape->writeSvg(os);
+        os << "\n";
+    }
+    os << "</g>\n";
+}

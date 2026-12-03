@@ -171,3 +171,17 @@ std::ostream& operator<<(std::ostream& os, const Drawing& drawing) {
     }
     return os;
 }
+
+void Drawing::exportToSvg(const std::string& filename) const {
+    std::ofstream file(filename);
+    if(!file.is_open()){
+        throw FileException("Could not open file " + filename);
+    }
+    file << "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" << canvas.getWidth() 
+         << "\" height=\"" << canvas.getHeight() << "\">\n";
+    for(const auto& layer : layers) {
+            layer.writeSvg(file);
+        
+    }
+    file << "</svg>\n";
+}

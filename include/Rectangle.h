@@ -7,6 +7,8 @@
 #include "Shape.h"
 #include <json/json.hpp>
 class Rectangle : public Shape {
+private:
+    void writeSvgAttributes(std::ostream& os) const override;
 public:
     Rectangle(const Style &style, const Point &position, double width, double height);
     bool containsPoint(const Point &point, double tolerance) const override;
@@ -14,7 +16,6 @@ public:
     double perimeter() const override;
     double area() const override;
     static std::unique_ptr<Rectangle> fromJson(const nlohmann::json &json);
-    void writeSvgAttributes(std::ostream& os) const override;
 protected:
     std::string getShapeType() const override { return "Rectangle"; }
     
