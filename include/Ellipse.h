@@ -14,6 +14,7 @@ public:
     double perimeter() const override;
     double area() const override;
     static std::unique_ptr<Ellipse> fromJson(const nlohmann::json &json);
+    void writeSvgAttributes(std::ostream& os) const override;
 protected:
     std::string getShapeType() const override { return "Ellipse"; }
 };

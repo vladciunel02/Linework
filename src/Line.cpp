@@ -112,3 +112,11 @@ void Line::flip() {
 void Line::describeExtra(std::ostream& os) const {
     os << ", direction: " << diagonalToString(lineDirection);
 }
+
+void Line::writeSvgAttributes(std::ostream& os) const {
+    double x1 = getPosition().getX();
+    double y1 = getPosition().getY();
+    double x2 = x1 + getWidth();
+    double y2 = y1 + getHeight();
+    os << "line x1=\"" << x1 << "\" y1=\"" << y1 << "\" x2=\"" << x2 << "\" y2=\"" << y2 << "\"";
+}

@@ -8,10 +8,14 @@ Ellipse::Ellipse(const Style &style, const Point &position, double width, double
     : Shape(style, position, width, height) {
     validateSize(width, height);
 }
+void Ellipse::writeSvgAttributes(std::ostream& os) const{
+    double cx = getPosition().getX() + getWidth() / 2;
+    double cy = getPosition().getY() + getHeight() / 2;
+    double rx = getWidth() / 2;
+    double ry = getHeight() / 2;
+    os << "ellipse cx=\"" << cx << "\" cy=\"" << cy << "\" rx=\"" << rx << "\" ry=\"" << ry << "\"";
 
-
-
-
+}
 bool Ellipse::containsPoint(const Point &point, [[maybe_unused]] double  tolerance) const {
     double x = point.getX();
     double y = point.getY();

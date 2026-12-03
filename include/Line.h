@@ -26,6 +26,7 @@ public:
     void flip();
     void describeExtra(std::ostream& os) const override;
     static std::unique_ptr<Line> fromJson(const nlohmann::json &json);
+    void writeSvgAttributes(std::ostream& os) const override;
     nlohmann::json toJson() const override;
     
 };

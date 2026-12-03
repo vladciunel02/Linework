@@ -25,6 +25,8 @@ public:
     void setStrokeWidth(double newWidth);
     void scale(double factor);
     void describe(std::ostream& os) const;
+    void writeSvg(std::ostream& os) const;
+    virtual void writeSvgAttributes(std::ostream& os) const = 0;
     virtual void setFillColor(const Color& color);
     virtual void setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth);
     virtual bool containsPoint(const Point &point, double tolerance) const = 0;

@@ -72,6 +72,13 @@ void Shape::setFillColor(const Color& color) {
     style = newStyle;
 }
 
+void Shape::writeSvg(std::ostream& os) const{
+    os << "<";
+    writeSvgAttributes(os);
+    os << " fill=\"" << colorToHex(style.getFillColor()) << "\""
+       << " stroke=\"" << colorToHex(style.getStrokeColor()) << "\""
+       << " stroke-width=\"" << style.getStrokeWidth() << "\"/>";
+}
 
 nlohmann::json Shape::toJson() const {
     nlohmann::json shapeJson;
