@@ -52,12 +52,12 @@ namespace{
     }
     bool isModifyingAction(const std::string& action) {
     // comenzile care schimba desenul si pot fi anulate cu undo
-    static const std::array<std::string, 25> modifyingActions = {
+    static const std::array<std::string, 28> modifyingActions = {
         "move", "moveto", "resize", "front", "back", "delete",
         "fill", "stroke", "strokewidth", "style",
         "rect", "ellipse",
         "add", "remove", "rename", "duplicate", "hide", "show",
-        "load", "canvas", "title", "clear", "scale", "flip", "paste"
+        "load", "canvas", "title", "clear", "scale", "flip", "paste", "movelayerup", "movelayerdown", "movelayer"
     };
     return std::ranges::find(modifyingActions, action) != modifyingActions.end();
 }
