@@ -32,22 +32,22 @@ std::ostream& operator<<(std::ostream& os, const Style& style) {
 std::string Style::getStrokePatternAsString(Style::StrokePattern strokePattern) {
     switch(strokePattern) {
         case StrokePattern::Solid:
-            return "Solid";
+            return "solid";
         case StrokePattern::Dashed:
-            return "Dashed";
+            return "dashed";
         case StrokePattern::Dotted:
-            return "Dotted";
+            return "dotted";
         default:
             throw InvalidValueException("Unknown stroke pattern");
     }
 }
 
 Style::StrokePattern Style::getStrokePatternFromString(const std::string& pattern) {
-    if(pattern == "Solid") {
+    if(pattern == "solid") {
         return StrokePattern::Solid;
-    } else if(pattern == "Dashed") {
+    } else if(pattern == "dashed") {
         return StrokePattern::Dashed;
-    } else if(pattern == "Dotted") {
+    } else if(pattern == "dotted") {
         return StrokePattern::Dotted;
     } else {
         throw InvalidValueException("Unknown stroke pattern string: " + pattern);

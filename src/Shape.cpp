@@ -75,31 +75,37 @@ void Shape::setFillColor(const Color& color) {
     style = newStyle;
 }
 
-void Shape::writeSvg(std::ostream& os) const{
+void Shape::writeSvg(std::ostream& os) const {
     os << "<";
     writeSvgAttributes(os);
     os << " fill=\"" << colorToHex(style.getFillColor()) << "\""
        << " stroke=\"" << colorToHex(style.getStrokeColor()) << "\""
-       << " stroke-width=\"" << style.getStrokeWidth() << "\"/>"
+       << " stroke-width=\"" << style.getStrokeWidth() << "\""
        << " fill-opacity=\"" << style.getFillOpacity() << "\""
-       << " stroke-opacity=\"" << style.getStrokeOpacity() << "\""
-       << " stroke-dasharray=\"" << Style::getStrokePatternAsString(style.getStrokePattern()) << "\"";
+       << " stroke-opacity=\"" << style.getStrokeOpacity() << "\"";
 
+    const double w = style.getStrokeWidth();
+    switch (style.getStrokePattern()) {
+        case Style::StrokePattern::Solid:
+            break;
+        case Style::StrokePattern::Dashed:
+            os << " stroke-dasharray=\"" << 4 * w << ' ' << 2 * w << "\"";
+            break;
+        case Style::StrokePattern::Dotted:
+            os << " stroke-dasharray=\"" << w << ' ' << w << "\"";
+            break;
+    }
+
+    os << "/>";
 }
 
 void Shape::setStrokeOpacity(double newOpacity) {
-    if (newOpacity < 0.0 || newOpacity > 1.0) {
-        throw InvalidValueException("Stroke opacity must be between 0.0 and 1.0.");
-    }
     Style newStyle(style.getFillColor(), style.getStrokeColor(), style.getStrokeWidth(), style.getFillOpacity(),
                     newOpacity, style.getStrokePattern());
     style = newStyle;
 }
 
 void Shape::setFillOpacity(double newOpacity) {
-    if (newOpacity < 0.0 || newOpacity > 1.0) {
-        throw InvalidValueException("Fill opacity must be between 0.0 and 1.0.");
-    }
     Style newStyle(style.getFillColor(), style.getStrokeColor(), style.getStrokeWidth(), newOpacity,
                     style.getStrokeOpacity(), style.getStrokePattern());
     style = newStyle;
@@ -119,6 +125,9 @@ nlohmann::json Shape::toJson() const {
     shapeJson["style"]["fill"] = colorToHex(getStyle().getFillColor());
     shapeJson["style"]["stroke"] = colorToHex(getStyle().getStrokeColor());
     shapeJson["style"]["strokeWidth"] = getStyle().getStrokeWidth();
+    shapeJson["style"]["fillOpacity"] = getStyle().getFillOpacity();
+    shapeJson["style"]["strokeOpacity"] = getStyle().getStrokeOpacity();
+    shapeJson["style"]["strokePattern"] = Style::getStrokePatternAsString(getStyle().getStrokePattern());
     shapeJson["width"] = getWidth();
     shapeJson["height"] = getHeight();
     return shapeJson;

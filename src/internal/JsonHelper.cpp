@@ -15,9 +15,9 @@
         Color fillColor = readColor(json.at("fill"));
         Color strokeColor = readColor(json.at("stroke"));
         double strokeWidth = json.at("strokeWidth").get<double>();
-        double fillOpacity = json.at("fillOpacity").get<double>();
-        double strokeOpacity = json.at("strokeOpacity").get<double>();
-        std::string strokePatternStr = json.at("strokePattern").get<std::string>();
+        double fillOpacity = json.value("fillOpacity", 1.0);
+        double strokeOpacity = json.value("strokeOpacity", 1.0);
+        std::string strokePatternStr = json.value("strokePattern", "solid");
         Style::StrokePattern strokePattern = Style::getStrokePatternFromString(strokePatternStr);
         return Style(fillColor, strokeColor, strokeWidth, fillOpacity, strokeOpacity, strokePattern);
     }
