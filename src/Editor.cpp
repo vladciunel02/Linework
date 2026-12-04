@@ -259,7 +259,7 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
     else if(firstWord == "paste"){
         Editor::paste(os);
     }
-    else if(firstWord == "useLayer"){
+    else if(firstWord == "uselayer"){
         std::string layerName;
         if(!(iss >> layerName)) {
             throw InvalidValueException("Invalid layer name for useLayer action");
@@ -615,7 +615,7 @@ void Editor::help(std::ostream& os){
     os << "  flip - Flip the selected line shape\n";
     os << "  copy - Copy the selected shape to clipboard\n";
     os << "  paste - Paste the shape from clipboard to the current layer\n";
-    os << "  useLayer layerName - Set the current layer for pasting\n";
+    os << "  uselayer layerName - Set the current layer for pasting\n";
     os << "  resize newWidth newHeight - Resize the selected shape\n";
     os << "  save filename - Save the current drawing to a file\n";
     os << "  load filename - Load a drawing from a file\n";
