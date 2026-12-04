@@ -266,6 +266,28 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         }
         Editor::useLayer(layerName, os);
     }
+    else if(firstWord == "movelayerup"){
+        std::string layerName;
+        if(!(iss >> layerName)) {
+            throw InvalidValueException("Invalid layer name for moveLayerUp action");
+        }
+        Editor::moveLayerUp(layerName, os);
+    }
+    else if(firstWord == "movelayerdown"){
+        std::string layerName;
+        if(!(iss >> layerName)) {
+            throw InvalidValueException("Invalid layer name for moveLayerDown action");
+        }
+        Editor::moveLayerDown(layerName, os);
+    }
+    else if(firstWord == "movelayer"){
+        std::string layerName;
+        int index = 0;
+        if(!(iss >> layerName >> index)) {
+            throw InvalidValueException("Invalid parameters for moveLayer action");
+        }
+        Editor::moveLayer(layerName, index, os);
+    }
     else {
         throw InvalidValueException("Unknown action: " + firstWord);
     }
@@ -595,6 +617,22 @@ void Editor::useLayer(const std::string& layerName, std::ostream& os){
     currentLayer = layerName;
     os << "Current layer set to: " << currentLayer << '\n';
 }
+
+void Editor::moveLayerUp(const std::string& layerName, std::ostream& os){
+    drawing.moveLayerUp(layerName);
+    os << "Moved layer: " << layerName << " up\n";
+}
+
+void Editor::moveLayerDown(const std::string& layerName, std::ostream& os){
+    drawing.moveLayerDown(layerName);
+    os << "Moved layer: " << layerName << " down\n";
+}
+
+void Editor::moveLayer(const std::string& layerName, int index, std::ostream& os){
+    drawing.moveLayer(layerName, index);
+    os << "Moved layer: " << layerName << " to index: " << index << '\n';
+}
+
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";
     os << "  help - Show this help message\n";
@@ -606,6 +644,9 @@ void Editor::help(std::ostream& os){
     os << "  moveto x y - Move the selected shape to the given coordinates\n";
     os << "  front - Bring the selected shape to the front\n";
     os << "  back - Send the selected shape to the back\n";
+    os << "  movelayerup layerName - Move the specified layer up in the stack\n";
+    os << "  movelayerdown layerName - Move the specified layer down in the stack\n";
+    os << "  movelayer layerName index - Move the specified layer to the given index\n";
     os << "  duplicate existingLayer newLayer - Duplicate a layer\n";
     os << "  rename oldName newName - Rename a layer\n";
     os << "  remove layerName - Remove a layer\n";

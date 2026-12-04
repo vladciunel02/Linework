@@ -15,6 +15,7 @@ private:
     std::string name;
     Canvas canvas;
     std::vector<Layer> layers;
+    int getLayerIndex(const std::string& layerName) const;
 public:
     Drawing(const std::string& name, const Canvas& canvas);
     void addLayer(const Layer& layer);
@@ -35,5 +36,8 @@ public:
     void resizeCanvas(int newWidth, int newHeight);
     void setName(const std::string& newName);
     void exportToSvg(const std::string& filename) const;
+    void moveLayerUp(const std::string& layerName);
+    void moveLayerDown(const std::string& layerName);
+    void moveLayer(const std::string& name, int index);
 };
 #endif //PROIECTPOO_DRAWING_H

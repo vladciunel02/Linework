@@ -35,7 +35,14 @@ Drawing::Drawing(const std::string& name, const Canvas& canvas) : name(name), ca
         throw InvalidValueException("Invalid drawing name");
     }
 }
-
+int Drawing::getLayerIndex(const std::string& layerName) const {
+    for(size_t i = 0; i < layers.size(); ++i) {
+        if(layers[i].getName() == layerName) {
+            return static_cast<int>(i);
+        }
+    }
+    return -1; // Layer not found
+}
 void Drawing::addLayer(const Layer& layer) {
     for(const auto& existingLayer : layers) {
         if(existingLayer.getName() == layer.getName()) {
@@ -139,7 +146,7 @@ void Drawing::saveToFile(const std::string& filename) const {
     nlohmann::json json = saveToJson(*this);
     std::ofstream file(filename);
     if(!file.is_open()){
-        throw FileException("Could not open file" + filename);
+        throw FileException("Could not open file " + filename);
     }
     file << std::setw(4) << json << std::endl;
 }
@@ -184,4 +191,37 @@ void Drawing::exportToSvg(const std::string& filename) const {
         
     }
     file << "</svg>\n";
+}
+
+void Drawing::moveLayer(const std::string& layerName, int index) {
+    int layerCount = static_cast<int>(layers.size());
+    for(int i = 0; i < layerCount; i++){
+        if(layers[i].getName() == layerName){
+            if(index < 0 || index >= layerCount) {
+                throw InvalidValueException("Index out of bounds");
+            }
+            if(i == index){
+                return;
+            }
+            if(i < index) {
+                for(int j = i; j < index; j++){
+                    swap(layers[j], layers[j + 1]);
+                }
+            }
+            else{
+                for(int j = i; j > index; j--){
+                    swap(layers[j], layers[j - 1]);
+                }
+            }
+            return;
+        }
+    }
+    throw NotFoundException("Layer not found");
+}
+void Drawing::moveLayerUp(const std::string& layerName){
+    moveLayer(layerName, getLayerIndex(layerName) + 1);
+}
+
+void Drawing::moveLayerDown(const std::string& layerName){
+    moveLayer(layerName, getLayerIndex(layerName) - 1);
 }

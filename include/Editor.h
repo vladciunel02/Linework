@@ -62,5 +62,8 @@
         void copy(std::ostream& os);
         void paste(std::ostream& os);
         void useLayer(const std::string& layerName, std::ostream& os);
+        void moveLayerUp(const std::string& layerName, std::ostream& os);
+        void moveLayerDown(const std::string& layerName, std::ostream& os);
+        void moveLayer(const std::string& layerName, int index, std::ostream& os);
     };
     #endif //PROIECTPOO_EDITOR_H
