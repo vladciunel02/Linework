@@ -277,15 +277,15 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
 }
 
 void Editor::select(const Point& cursorPosition, double tolerance, std::ostream& os) {
-    Layer* currentLayer = drawing.getLayerUnderCursor(cursorPosition, tolerance);
-    if(!currentLayer) {
+    Layer* foundLayer = drawing.getLayerUnderCursor(cursorPosition, tolerance);
+    if(!foundLayer) {
         selectedShape = nullptr;
         selectedLayerName.clear();
         os << "No shape found under cursor" << '\n';
         return;
     }
-    selectedShape = currentLayer->getShapeUnderCursor(cursorPosition, tolerance);
-    selectedLayerName = currentLayer->getName();
+    selectedShape = foundLayer->getShapeUnderCursor(cursorPosition, tolerance);
+    selectedLayerName = foundLayer->getName();
     Editor::currentLayer = selectedLayerName; // actualizam currentLayer cu layerul curent
     os << "Selected shape at: " << *selectedShape << " in layer: " << selectedLayerName << '\n';
 }
