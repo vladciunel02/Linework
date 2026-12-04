@@ -52,12 +52,12 @@ namespace{
     }
     bool isModifyingAction(const std::string& action) {
     // comenzile care schimba desenul si pot fi anulate cu undo
-    static const std::array<std::string, 24> modifyingActions = {
+    static const std::array<std::string, 25> modifyingActions = {
         "move", "moveto", "resize", "front", "back", "delete",
         "fill", "stroke", "strokewidth", "style",
         "rect", "ellipse",
         "add", "remove", "rename", "duplicate", "hide", "show",
-        "load", "canvas", "title", "clear", "scale", "flip"
+        "load", "canvas", "title", "clear", "scale", "flip", "paste"
     };
     return std::ranges::find(modifyingActions, action) != modifyingActions.end();
 }
@@ -253,6 +253,19 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         }
         Editor::exportSvg(filename, os);
     }
+    else if(firstWord == "copy"){
+        Editor::copy(os);
+    }
+    else if(firstWord == "paste"){
+        Editor::paste(os);
+    }
+    else if(firstWord == "useLayer"){
+        std::string layerName;
+        if(!(iss >> layerName)) {
+            throw InvalidValueException("Invalid layer name for useLayer action");
+        }
+        Editor::useLayer(layerName, os);
+    }
     else {
         throw InvalidValueException("Unknown action: " + firstWord);
     }
@@ -273,6 +286,7 @@ void Editor::select(const Point& cursorPosition, double tolerance, std::ostream&
     }
     selectedShape = currentLayer->getShapeUnderCursor(cursorPosition, tolerance);
     selectedLayerName = currentLayer->getName();
+    Editor::currentLayer = selectedLayerName; // actualizam currentLayer cu layerul curent
     os << "Selected shape at: " << *selectedShape << " in layer: " << selectedLayerName << '\n';
 }
 void Editor::move(const Point& offset, std::ostream& os) {
@@ -313,6 +327,9 @@ void Editor::rename(const std::string& oldName, const std::string& newName, std:
     //daca layerul selectat e cel care a fost redenumit, actualizam numele
     if(selectedLayerName == oldName) {
         selectedLayerName = newName;
+    }
+    if(currentLayer == oldName) {
+        currentLayer = newName;
     }
     os << "Renamed layer: " << oldName << " to new layer: " << newName << '\n';
 }
@@ -550,6 +567,34 @@ void Editor::exportSvg(const std::string& filename, std::ostream& os) const {
     drawing.exportToSvg(filename);
     os << "Exported drawing to SVG file: " << filename << '\n';
 }
+
+void Editor::copy(std::ostream& os){
+    requireSelection();
+    clipboard.clear();
+    clipboard.push_back(selectedShape->clone());
+    os << "Copied shape: " << *selectedShape << " from layer: " << selectedLayerName << " to clipboard\n";
+}
+void Editor::paste(std::ostream& os){
+    if(clipboard.empty()) {
+        throw NotFoundException("Clipboard is empty, nothing to paste");
+    }
+    if(currentLayer.empty()) {
+        throw InvalidOperationException("No current layer selected for pasting");
+    }
+    Layer& layer = drawing.getLayer(currentLayer);
+    for(auto& shapePtr : clipboard) {
+        std::unique_ptr<Shape> newShape = shapePtr->clone();
+        newShape->moveBy(pasteOffset , pasteOffset); // offset pentru a nu suprapune forma originala
+        shapePtr->moveBy(pasteOffset , pasteOffset); // actualizam forma din clipboard pentru urmatoarea copiere
+        layer.addShape(std::move(newShape));
+    }
+    os << "Pasted " << clipboard.size() << " shape(s) to layer: " << currentLayer << '\n';
+}
+void Editor::useLayer(const std::string& layerName, std::ostream& os){
+    drawing.getLayer(layerName); // verificam daca layerul exista
+    currentLayer = layerName;
+    os << "Current layer set to: " << currentLayer << '\n';
+}
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";
     os << "  help - Show this help message\n";
@@ -568,6 +613,9 @@ void Editor::help(std::ostream& os){
     os << "  add layerName - Add a new layer\n";
     os << "  delete - Delete the selected shape\n";
     os << "  flip - Flip the selected line shape\n";
+    os << "  copy - Copy the selected shape to clipboard\n";
+    os << "  paste - Paste the shape from clipboard to the current layer\n";
+    os << "  useLayer layerName - Set the current layer for pasting\n";
     os << "  resize newWidth newHeight - Resize the selected shape\n";
     os << "  save filename - Save the current drawing to a file\n";
     os << "  load filename - Load a drawing from a file\n";

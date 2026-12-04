@@ -17,6 +17,7 @@ int main() {
     try {
         const Drawing drawing = Drawing::loadFromFile("assets/drawing.json");
         Editor editor{drawing};
+        std::cout << "Type commands to interact with the drawing. Type 'help' for a list of commands.\n";
         editor.run(std::cin, std::cout);
     } catch (const FileException& e) {
         std::cout << "Could not read the drawing file: " << e.what() << '\n';

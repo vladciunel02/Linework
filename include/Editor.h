@@ -7,13 +7,18 @@
     #include "Drawing.h"
     #include <string>
     #include <iostream>
+    #include <memory>
     class Editor {
     private:
+        static constexpr double pasteOffset = 10.0;
         Drawing drawing;
+        std::string currentLayer; //diferit fata de selectedLayerName, currentLayer 
+                                  // e layerul curent, selectedLayerName e layerul shape ului selectat
         Shape* selectedShape = nullptr;
         std::string selectedLayerName; //tinem numele si nu layer ul, pot aparea probleme de memorie
         std::vector<Drawing> undoStack;
         std::vector<Drawing> redoStack;
+        std::vector<std::unique_ptr<Shape>> clipboard; // pentru copy/paste
         void requireSelection() const;
         void clearSelection();
     public:
@@ -54,5 +59,8 @@
         void history(std::ostream& os) const;
         void flipShape(std::ostream& os);
         void exportSvg(const std::string& filename, std::ostream& os) const;
+        void copy(std::ostream& os);
+        void paste(std::ostream& os);
+        void useLayer(const std::string& layerName, std::ostream& os);
     };
     #endif //PROIECTPOO_EDITOR_H
