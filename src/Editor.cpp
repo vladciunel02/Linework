@@ -692,7 +692,7 @@ void Editor::help(std::ostream& os){
     os << "  clear layerName - Clear all shapes from a layer\n";
     os << "  add layerName - Add a new layer\n";
     os << "  delete - Delete the selected shape\n";
-    os << "  flip - Flip the selected line shape\n";
+    os << "  flip - Flip the selected line shape\n"; 
     os << "  copy - Copy the selected shape to clipboard\n";
     os << "  paste - Paste the shape from clipboard to the current layer\n";
     os << "  uselayer layerName - Set the current layer for pasting\n";
@@ -704,7 +704,7 @@ void Editor::help(std::ostream& os){
     os << "  strokewidth width - Set the stroke width of the selected shape\n";
     os << "  fillopacity opacity - Set the fill opacity of the selected shape\n";
     os << "  strokeopacity opacity - Set the stroke opacity of the selected shape\n";
-    os << "  strokepattern pattern - Set the stroke pattern of the selected shape\n";
+    os << "  strokepattern pattern - Set the stroke pattern of the selected shape (solid, dashed, dotted)\n";
     os << "  style fillColor strokeColor strokeWidth - Set the style of the selected shape\n";
     os << "  rect layerName x y width height fillColor strokeColor strokeWidth - Create a rectangle\n";
     os << "  ellipse layerName x y width height fillColor strokeColor strokeWidth - Create an ellipse\n";
