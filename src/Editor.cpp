@@ -52,12 +52,14 @@ namespace{
     }
     bool isModifyingAction(const std::string& action) {
     // comenzile care schimba desenul si pot fi anulate cu undo
-    static const std::array<std::string, 28> modifyingActions = {
+    static const std::array<std::string, 31> modifyingActions = {
         "move", "moveto", "resize", "front", "back", "delete",
         "fill", "stroke", "strokewidth", "style",
         "rect", "ellipse",
         "add", "remove", "rename", "duplicate", "hide", "show",
-        "load", "canvas", "title", "clear", "scale", "flip", "paste", "movelayerup", "movelayerdown", "movelayer"
+        "load", "canvas", "title", "clear", "scale", "flip", "paste", "movelayerup", "movelayerdown", "movelayer",
+        "fillopacity", "strokeopacity", "strokepattern"
+
     };
     return std::ranges::find(modifyingActions, action) != modifyingActions.end();
 }
@@ -169,6 +171,27 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
             throw InvalidValueException("Invalid width for strokewidth action");
         }
         Editor::strokeWidthShape(width, os);
+    }
+    else if(firstWord == "fillopacity"){
+        double opacity = 0;
+        if(!(iss >> opacity)) {
+            throw InvalidValueException("Invalid opacity for fillopacity action");
+        }
+        Editor::setFillOpacityShape(opacity, os);
+    }
+    else if(firstWord == "strokeopacity"){
+        double opacity = 0;
+        if(!(iss >> opacity)) {
+            throw InvalidValueException("Invalid opacity for strokeopacity action");
+        }
+        Editor::setStrokeOpacityShape(opacity, os);
+    }
+    else if(firstWord == "strokepattern"){
+        std::string pattern;
+        if(!(iss >> pattern)) {
+            throw InvalidValueException("Invalid pattern for strokepattern action");
+        }
+        Editor::setStrokePatternShape(pattern, os);
     }
     else if(firstWord == "style"){
         auto [fillColor, strokeColor, strokeWidth] = readStyle(iss, firstWord);
@@ -428,6 +451,22 @@ void Editor::fillShape(const std::string& color, std::ostream& os){
     Color fillColor(color);
     selectedShape->setFillColor(fillColor);
     os << "Set fill color of shape: " << *selectedShape << " in layer: " << selectedLayerName << " to: " << fillColor << '\n';
+}
+void Editor::setFillOpacityShape(double opacity, std::ostream& os){
+    requireSelection();
+    selectedShape->setFillOpacity(opacity);
+    os << "Set fill opacity of shape: " << *selectedShape << " in layer: " << selectedLayerName << " to: " << opacity << '\n';
+}
+void Editor::setStrokeOpacityShape(double opacity, std::ostream& os){
+    requireSelection();
+    selectedShape->setStrokeOpacity(opacity);
+    os << "Set stroke opacity of shape: " << *selectedShape << " in layer: " << selectedLayerName << " to: " << opacity << '\n';
+}
+void Editor::setStrokePatternShape(const std::string& pattern, std::ostream& os){
+    requireSelection();
+    Style::StrokePattern strokePattern = Style::getStrokePatternFromString(pattern);
+    selectedShape->setStrokePattern(strokePattern);
+    os << "Set stroke pattern of shape: " << *selectedShape << " in layer: " << selectedLayerName << " to: " << pattern << '\n';
 }
 void Editor::strokeShape(const std::string& color, std::ostream& os){
     requireSelection();

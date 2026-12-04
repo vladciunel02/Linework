@@ -109,6 +109,9 @@ void Line::flip() {
         lineDirection = Diagonal::TopLeftToBottomRight;
     }
 }
+void Line::setFillOpacity([[maybe_unused]] double newOpacity) {
+    throw InvalidOperationException("Cannot set fill opacity for a line. Use stroke opacity instead.");
+}
 void Line::describeExtra(std::ostream& os) const {
     os << ", direction: " << diagonalToString(lineDirection);
 }

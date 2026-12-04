@@ -50,15 +50,17 @@ void Shape::resize(double newWidth, double newHeight) {
     height = newHeight;
 }
 void Shape::setStrokeColor(const Color& color){
-    Style newStyle(style.getFillColor(), color, style.getStrokeWidth());
+    Style newStyle(style.getFillColor(), color, style.getStrokeWidth(), style.getFillOpacity(), 
+                    style.getStrokeOpacity(), style.getStrokePattern());
     style = newStyle;
 }
 void Shape::setStrokeWidth(double newWidth){
-    Style newStyle(style.getFillColor(), style.getStrokeColor(), newWidth);
+    Style newStyle(style.getFillColor(), style.getStrokeColor(), newWidth, style.getFillOpacity(), style.getStrokeOpacity(),
+                    style.getStrokePattern());
     style = newStyle;
 }
-void Shape::setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth){
-    Style newStyle(fillColor, strokeColor, strokeWidth);
+void Shape::setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth) {
+    Style newStyle(fillColor, strokeColor, strokeWidth, style.getFillOpacity(), style.getStrokeOpacity(), style.getStrokePattern());
     style = newStyle;
 }
 void Shape::scale(double factor) {
@@ -68,7 +70,8 @@ void Shape::scale(double factor) {
     resize(width * factor, height * factor);
 }
 void Shape::setFillColor(const Color& color) {
-    Style newStyle(color, style.getStrokeColor(), style.getStrokeWidth());
+    Style newStyle(color, style.getStrokeColor(), style.getStrokeWidth(), style.getFillOpacity(),
+                     style.getStrokeOpacity(), style.getStrokePattern());
     style = newStyle;
 }
 
@@ -77,7 +80,35 @@ void Shape::writeSvg(std::ostream& os) const{
     writeSvgAttributes(os);
     os << " fill=\"" << colorToHex(style.getFillColor()) << "\""
        << " stroke=\"" << colorToHex(style.getStrokeColor()) << "\""
-       << " stroke-width=\"" << style.getStrokeWidth() << "\"/>";
+       << " stroke-width=\"" << style.getStrokeWidth() << "\"/>"
+       << " fill-opacity=\"" << style.getFillOpacity() << "\""
+       << " stroke-opacity=\"" << style.getStrokeOpacity() << "\""
+       << " stroke-dasharray=\"" << Style::getStrokePatternAsString(style.getStrokePattern()) << "\"";
+
+}
+
+void Shape::setStrokeOpacity(double newOpacity) {
+    if (newOpacity < 0.0 || newOpacity > 1.0) {
+        throw InvalidValueException("Stroke opacity must be between 0.0 and 1.0.");
+    }
+    Style newStyle(style.getFillColor(), style.getStrokeColor(), style.getStrokeWidth(), style.getFillOpacity(),
+                    newOpacity, style.getStrokePattern());
+    style = newStyle;
+}
+
+void Shape::setFillOpacity(double newOpacity) {
+    if (newOpacity < 0.0 || newOpacity > 1.0) {
+        throw InvalidValueException("Fill opacity must be between 0.0 and 1.0.");
+    }
+    Style newStyle(style.getFillColor(), style.getStrokeColor(), style.getStrokeWidth(), newOpacity,
+                    style.getStrokeOpacity(), style.getStrokePattern());
+    style = newStyle;
+}
+
+void Shape::setStrokePattern(Style::StrokePattern newPattern) {
+    Style newStyle(style.getFillColor(), style.getStrokeColor(), style.getStrokeWidth(), style.getFillOpacity(),
+                    style.getStrokeOpacity(), newPattern);
+    style = newStyle;
 }
 
 nlohmann::json Shape::toJson() const {

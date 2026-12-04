@@ -42,6 +42,9 @@
         void fillShape(const std::string& color, std::ostream& os);
         void strokeShape(const std::string& color, std::ostream& os);
         void strokeWidthShape(double width, std::ostream& os);
+        void setFillOpacityShape(double opacity, std::ostream& os);
+        void setStrokeOpacityShape(double opacity, std::ostream& os);
+        void setStrokePatternShape(const std::string& pattern, std::ostream& os);
         void setStyleShape(const std::string& fillColor, const std::string& strokeColor, double strokeWidth, std::ostream& os);
         void createAndSelectShape(const std::string& layerName, const std::string& type, const Style& style,
                                      const Point& position, double width, double height, std::ostream& os);

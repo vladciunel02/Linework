@@ -24,6 +24,9 @@ public:
     void resize(double newWidth, double newHeight);
     void setStrokeColor(const Color& color);
     void setStrokeWidth(double newWidth);
+    void setStrokeOpacity(double newOpacity);
+    virtual void setFillOpacity(double newOpacity);
+    void setStrokePattern(Style::StrokePattern newPattern);
     void scale(double factor);
     void describe(std::ostream& os) const;
     void writeSvg(std::ostream& os) const;

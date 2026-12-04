@@ -23,6 +23,7 @@ public:
     std::string getShapeType() const override { return "Line"; }
     void validateSize(double newWidth, double newHeight) const override;
     void setFillColor(const Color& color) override;
+    void setFillOpacity(double newOpacity) override;
     void setStyle(const Color& fillColor, const Color& strokeColor, double strokeWidth) override;
     void flip();
     void describeExtra(std::ostream& os) const override;
