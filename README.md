@@ -1,5 +1,69 @@
 # Linework
-A simplified vector graphics editor in C++. Draw rectangles, ellipses and lines, select, move and resize them, edit their style, with undo/redo, zoom and pan, and JSON save/load.
+# Linework
+
+Linework is a small vector graphics editor that runs in the console. A drawing has a canvas and several layers, and the layers hold rectangles, ellipses and lines.
+
+## How to use it
+
+Build the project with the steps from the template below, then run it from the project root:
+
+```sh
+./build/oop_main < tastatura.txt
+```
+
+The app loads `assets/drawing.json` and then runs the commands from `tastatura.txt`, one per line. You can also leave out `< tastatura.txt` and type the commands yourself (Ctrl+D to stop). A wrong command prints an `Error:` line and the app keeps going.
+
+Most commands work on the selected shape, so you usually start with `select x y`. It picks the shape on top at that point. Colors are written as `#RRGGBB` and opacity is a number between 0 and 1. Any change can be undone with `undo`.
+
+A short example:
+
+```
+select 300 200
+move 30 10
+fill #00FF00
+strokepattern dashed
+align center
+undo
+export desen.svg
+```
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `help` | lists all commands |
+| `print`, `layers`, `info`, `stats` | show the drawing, the layers, the selected shape and some totals |
+| `select x y` | selects the shape at that point |
+| `move dx dy`, `moveto x y` | move the selected shape |
+| `resize w h`, `scale factor` | change its size |
+| `align left\|center\|right\|top\|middle\|bottom` | align it to the canvas |
+| `front`, `back` | bring it to the front or send it to the back of its layer |
+| `delete` | delete it |
+| `flip` | flip a line to the other diagonal |
+| `fill color`, `stroke color`, `strokewidth w` | change its colors and stroke width |
+| `style fill stroke w` | change all three at once |
+| `fillopacity x`, `strokeopacity x` | change its opacity |
+| `strokepattern solid\|dashed\|dotted` | change the stroke pattern |
+| `rect layer x y w h fill stroke w` | add a rectangle |
+| `ellipse layer x y w h fill stroke w` | add an ellipse |
+| `copy`, `paste` | copy the selected shape and paste it, slightly moved, on the current layer |
+| `uselayer name` | choose the layer where `paste` puts shapes |
+| `add`, `remove`, `clear`, `hide`, `show` + layer name | manage layers |
+| `rename old new`, `duplicate layer copy` | rename or copy a layer |
+| `movelayerup name`, `movelayerdown name`, `movelayer name index` | change the order of the layers |
+| `canvas w h`, `title name` | resize the canvas, rename the drawing |
+| `save file`, `load file` | save or load the drawing as JSON |
+| `export file` | save the drawing as an SVG image |
+| `undo`, `redo`, `history` | undo and redo changes |
+
+Fill color and fill opacity don't work on lines.
+
+## External libraries
+
+- [nlohmann/json](https://github.com/nlohmann/json/tree/v3.12.0) 3.12.0 (MIT), in `ext/include/json/json.hpp`, used to load and save the drawings.
+- [SFML](https://github.com/SFML/SFML/tree/3.1.0) 3.1.0 (Zlib), from the template. It will be used for the graphical interface.
+
+---
 
 ### Folosiți template-ul corespunzător grupei voastre!
 
