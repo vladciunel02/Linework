@@ -6,7 +6,6 @@
 #include "Ellipse.h"
 #include "Rectangle.h"
 #include "Line.h"
-#include "Triangle.h"
 #include <stdexcept>
 #include "Exceptions.h"
 
