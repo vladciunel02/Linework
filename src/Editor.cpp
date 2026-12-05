@@ -52,13 +52,13 @@ namespace{
     }
     bool isModifyingAction(const std::string& action) {
     // comenzile care schimba desenul si pot fi anulate cu undo
-    static const std::array<std::string, 31> modifyingActions = {
+    static const std::array<std::string, 32> modifyingActions = {
         "move", "moveto", "resize", "front", "back", "delete",
         "fill", "stroke", "strokewidth", "style",
         "rect", "ellipse",
         "add", "remove", "rename", "duplicate", "hide", "show",
         "load", "canvas", "title", "clear", "scale", "flip", "paste", "movelayerup", "movelayerdown", "movelayer",
-        "fillopacity", "strokeopacity", "strokepattern"
+        "fillopacity", "strokeopacity", "strokepattern", "align"
 
     };
     return std::ranges::find(modifyingActions, action) != modifyingActions.end();
@@ -726,6 +726,7 @@ void Editor::help(std::ostream& os){
     os << "  delete - Delete the selected shape\n";
     os << "  flip - Flip the selected line shape\n"; 
     os << "  copy - Copy the selected shape to clipboard\n";
+    os << "  align option - Align the selected shape (options: left, right, center, top, bottom, middle)\n";
     os << "  paste - Paste the shape from clipboard to the current layer\n";
     os << "  uselayer layerName - Set the current layer for pasting\n";
     os << "  resize newWidth newHeight - Resize the selected shape\n";
