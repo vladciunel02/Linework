@@ -8,6 +8,7 @@
 #include <sstream>
 #include <utility>
 #include <tuple>
+#include <map>
 namespace{
     std::pair<double, double> readCoordinates(std::istringstream& iss,  const std::string& actionName) {
         double x = 0;
