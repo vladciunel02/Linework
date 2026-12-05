@@ -55,6 +55,7 @@
         void stats(std::ostream& os) const;
         void undo(std::ostream& os);
         void redo(std::ostream& os);
+        void alignShape(const std::string& alignment, std::ostream& os);
         void title(const std::string& newTitle, std::ostream& os);
         void clearLayer(const std::string& layerName, std::ostream& os);
         void resizeCanvas(double newWidth, double newHeight, std::ostream& os);

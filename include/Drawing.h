@@ -24,6 +24,7 @@ public:
     Shape* getShapeUnderCursor(const Point& cursorPosition, double tolerance);
     Layer* getLayerUnderCursor(const Point& cursorPosition, double tolerance);
     const std::string& getName() const { return name; }
+    const Canvas& getCanvas() const { return canvas; }
     void renameLayer(const std::string& oldName, const std::string& newName);
     static Drawing loadFromFile(const std::string& filename);
     static nlohmann::json saveToJson(const Drawing& drawing);

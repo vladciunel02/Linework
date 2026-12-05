@@ -19,6 +19,14 @@ private:
     virtual void describeExtra(std::ostream& os) const;
     virtual void writeSvgAttributes(std::ostream& os) const = 0;
 public:
+    enum class alignment {
+        Left,
+        Center,
+        Right,
+        Top,
+        Middle,
+        Bottom
+    };
     void moveTo(const Point &newPosition);
     void moveBy(double xOffset, double yOffset);
     void resize(double newWidth, double newHeight);

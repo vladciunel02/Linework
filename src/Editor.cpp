@@ -311,6 +311,13 @@ void Editor::executeAction(const std::string& action, std::ostream& os){
         }
         Editor::moveLayer(layerName, index, os);
     }
+    else if(firstWord == "align"){
+        std::string alignment;
+        if(!(iss >> alignment)) {
+            throw InvalidValueException("Invalid alignment for align action");
+        }
+        Editor::alignShape(alignment, os);
+    }
     else {
         throw InvalidValueException("Unknown action: " + firstWord);
     }
@@ -672,6 +679,31 @@ void Editor::moveLayer(const std::string& layerName, int index, std::ostream& os
     os << "Moved layer: " << layerName << " to index: " << index << '\n';
 }
 
+void Editor::alignShape(const std::string& alignment, std::ostream& os) {
+    requireSelection();
+    const Canvas& canvas = drawing.getCanvas();
+    double x = selectedShape->getPosition().getX();
+    double y = selectedShape->getPosition().getY();
+
+    if (alignment == "left") {
+        x = 0;
+    } else if (alignment == "right") {
+        x = canvas.getWidth() - selectedShape->getWidth();
+    } else if (alignment == "center") {
+        x = (canvas.getWidth() - selectedShape->getWidth()) / 2;
+    } else if (alignment == "top") {
+        y = 0;
+    } else if (alignment == "bottom") {
+        y = canvas.getHeight() - selectedShape->getHeight();
+    } else if (alignment == "middle") {
+        y = (canvas.getHeight() - selectedShape->getHeight()) / 2;
+    } else {
+        throw InvalidValueException("Invalid alignment option: " + alignment);
+    }
+
+    selectedShape->moveTo(Point(x, y));
+    os << "Aligned shape " << alignment << ": " << *selectedShape << " in layer: " << selectedLayerName << '\n';
+}
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";
     os << "  help - Show this help message\n";
