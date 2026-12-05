@@ -116,7 +116,7 @@ void testDrawingInvalid() {
     {
         std::ofstream file(unknownTypeFile);
         file << R"({"name": "Test", "canvas": {"width": 100, "height": 100},
-                   "layers": [{"name": "A", "shapes": [{"type": "Triangle"}]}]})";
+                   "layers": [{"name": "A", "shapes": [{"type": "Hexagon"}]}]})";
     }
     threw = false;
     // categoria inca nedecisa: ShapeFactory arunca InvalidValueException, makeShape InvalidOperationException
