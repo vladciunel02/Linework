@@ -596,12 +596,11 @@ void Editor::clearLayer(const std::string& layerName, std::ostream& os) {
 void Editor::stats(std::ostream& os) const {
     const auto& layers = drawing.getLayers();
     int totalShapes = 0;
-    int totalRectangles = 0;
-    int totalEllipses = 0;
-    int totalLines = 0;
     int shownLayers = 0;
     int hiddenLayers = 0;
     double totalArea = 0.0;
+    std::map<std::string, int> shapesByType; // tip de forma -> cate sunt
+
     for(const auto& layer : layers) {
         totalShapes += layer.getShapes().size();
         if(layer.isVisible()) {
@@ -611,24 +610,19 @@ void Editor::stats(std::ostream& os) const {
         }
         for(const auto& shapePtr : layer.getShapes()) {
             totalArea += shapePtr->area();
-            if(shapePtr->getShapeType() == "Rectangle") {
-                ++totalRectangles;
-            } else if(shapePtr->getShapeType() == "Ellipse") {
-                ++totalEllipses;
-            }else if(shapePtr->getShapeType() == "Line") {
-                ++totalLines;
-            }
+            ++shapesByType[shapePtr->getShapeType()];
         }
     }
+
     os << "Drawing: " << drawing.getName() << '\n';
     os << "Total layers: " << layers.size() << '\n';
     os << "Shown layers: " << shownLayers << '\n';
     os << "Hidden layers: " << hiddenLayers << '\n';
     os << "Total shapes: " << totalShapes << '\n';
     os << "Total area of all shapes: " << totalArea << '\n';
-    os << "Total rectangles: " << totalRectangles << '\n';
-    os << "Total ellipses: " << totalEllipses << '\n';
-    os << "Total lines: " << totalLines << '\n';
+    for(const auto& [type, count] : shapesByType) {
+        os << type << ": " << count << '\n';
+    }
 }
 
 void Editor::exportSvg(const std::string& filename, std::ostream& os) const {
