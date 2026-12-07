@@ -52,8 +52,8 @@ export desen.svg
 | `rename old new`, `duplicate layer copy` | rename or copy a layer |
 | `movelayerup name`, `movelayerdown name`, `movelayer name index` | change the order of the layers |
 | `canvas w h`, `title name` | resize the canvas, rename the drawing |
-| `save file`, `load file` | save or load the drawing as JSON |
-| `export file` | save the drawing as an SVG image |
+| `save file`, `load file` | save or load the drawing as JSON; `save` adds `.json` if the name has no extension, `.JSON` becomes `.json`, any other extension is an error |
+| `export file` | save the drawing as an SVG image; `.svg` is added if the name has no extension, `.SVG` becomes `.svg`, any    other extension is an error |
 | `undo`, `redo`, `history` | undo and redo changes |
 
 Fill color and fill opacity don't work on lines.

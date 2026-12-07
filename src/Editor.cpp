@@ -445,8 +445,24 @@ void Editor::flipShape(std::ostream& os) {
     }
 }
 void Editor::saveFile(const std::string& filename, std::ostream& os){
-   drawing.saveToFile(filename);
-    os << "Saved drawing to file: " << filename << '\n';
+    std::string name = filename; // copie pe care o putem modifica
+    std::string extension;
+
+    // cautam ultimul punct din nume
+    std::size_t dot = name.find_last_of('.');
+    if(dot != std::string::npos) {
+        extension = name.substr(dot + 1); // ce e dupa punct
+        name = name.substr(0, dot);       // ce e inainte de punct
+    }
+
+    if(extension.empty() || extension == "json" || extension == "JSON") {
+        name = name + ".json";
+    } else {
+        throw InvalidValueException("Invalid file extension for save: " + extension);
+    }
+
+    drawing.saveToFile(name);
+    os << "Saved drawing to file: " << name << '\n';
 }
 void Editor::loadFile(const std::string& filename, std::ostream& os){
     drawing = Drawing::loadFromFile(filename);
@@ -627,10 +643,25 @@ void Editor::stats(std::ostream& os) const {
 }
 
 void Editor::exportSvg(const std::string& filename, std::ostream& os) const {
-    drawing.exportToSvg(filename);
-    os << "Exported drawing to SVG file: " << filename << '\n';
-}
+    std::string name = filename; // copie pe care o putem modifica
+    std::string extension;
 
+    // cautam ultimul punct din nume
+    std::size_t dot = name.find_last_of('.');
+    if(dot != std::string::npos) {
+        extension = name.substr(dot + 1); // ce e dupa punct
+        name = name.substr(0, dot);       // ce e inainte de punct
+    }
+
+    if(extension.empty() || extension == "svg" || extension == "SVG") {
+        name = name + ".svg";
+    } else {
+        throw InvalidValueException("Invalid file extension for SVG export: " + extension);
+    }
+
+    drawing.exportToSvg(name);
+    os << "Exported drawing to SVG file: " << name << '\n';
+}
 void Editor::copy(std::ostream& os){
     requireSelection();
     clipboard.clear();
@@ -702,7 +733,7 @@ void Editor::alignShape(const std::string& alignment, std::ostream& os) {
 void Editor::help(std::ostream& os){
     os << "Available commands:\n";
     os << "  help - Show this help message\n";
-    os << "  export filename - Export the current drawing to an SVG file\n";
+    os << "  export filename - Export the current drawing to an SVG file (.svg is added if missing)\n";
     os << "  stats - Show statistics about the drawing\n";
     os << "  print - Print the current drawing\n";
     os << "  select x y - Select a shape at the given coordinates\n";
@@ -725,7 +756,7 @@ void Editor::help(std::ostream& os){
     os << "  paste - Paste the shape from clipboard to the current layer\n";
     os << "  uselayer layerName - Set the current layer for pasting\n";
     os << "  resize newWidth newHeight - Resize the selected shape\n";
-    os << "  save filename - Save the current drawing to a file\n";
+    os << "  save filename - Save the current drawing to a JSON file (.json is added if missing)\n";
     os << "  load filename - Load a drawing from a file\n";
     os << "  fill color - Fill the selected shape with the given color\n";
     os << "  stroke color - Stroke the selected shape with the given color\n";

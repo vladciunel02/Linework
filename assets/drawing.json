@@ -52,6 +52,13 @@
           "width": 100,
           "height": 110,
           "style": { "fill": "#8E24AA", "stroke": "#4A148C", "strokeWidth": 2, "fillOpacity": 0.7, "strokeOpacity": 1, "strokePattern": "solid" }
+        },
+        {
+          "type": "Diamond",
+          "position": { "x": 450, "y": 280 },
+          "width": 120,
+          "height": 160,
+          "style": { "fill": "#FB8C00", "stroke": "#E65100", "strokeWidth": 2, "fillOpacity": 0.9, "strokeOpacity": 1, "strokePattern": "solid" }
         }
       ]
     }
