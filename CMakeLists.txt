@@ -94,6 +94,7 @@ target_sources(${MAIN_LIBRARY_NAME}
         src/internal/ColorHelper.cpp
         src/Exceptions.cpp
         src/Triangle.cpp
+        src/Diamond.cpp
 )
 
 # NOTE: Add all defined targets (e.g. executables, libraries, etc. )
