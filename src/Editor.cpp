@@ -452,7 +452,7 @@ void Editor::saveFile(const std::string& filename, std::ostream& os){
     std::size_t dot = name.find_last_of('.');
     if(dot != std::string::npos) {
         extension = name.substr(dot + 1); // ce e dupa punct
-        name = name.substr(0, dot);       // ce e inainte de punct
+        name.resize(dot);                // ce e inainte de punct
     }
 
     if(extension.empty() || extension == "json" || extension == "JSON") {
@@ -650,7 +650,7 @@ void Editor::exportSvg(const std::string& filename, std::ostream& os) const {
     std::size_t dot = name.find_last_of('.');
     if(dot != std::string::npos) {
         extension = name.substr(dot + 1); // ce e dupa punct
-        name = name.substr(0, dot);       // ce e inainte de punct
+        name.resize(dot);                 // ce e inainte de punct
     }
 
     if(extension.empty() || extension == "svg" || extension == "SVG") {
